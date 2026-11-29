@@ -105,14 +105,25 @@
     sections.forEach(s => so.observe(s));
   }
 
-  // Above every footer: an endless timeline of computing, oldest first, scrolling forward in time (decoration).
+  // Above every footer: an endless timeline of human technology, stone tools to tomorrow, oldest first, scrolling forward in time (decoration).
   // Add milestones to TIMELINE: [icon in assets/tech/, year, name]. Dates are the well-documented firsts.
   const siteCss = document.querySelector('link[href*="site.css"]');
   const footEl = document.querySelector('.footer');
   if (siteCss && footEl) {
     const TECH = new URL('../tech/', siteCss.href);
     const TIMELINE = [
-      ['vacuum-tube', '1904', 'Vacuum tube'], ['mainframe', '1945', 'ENIAC'], ['transistor', '1947', 'Transistor'], ['satellite', '1957', 'Sputnik'],
+      ['hand-axe', 'c. 3.3M BC', 'Stone tools'], ['fire', 'c. 1M BC', 'Controlled fire'], ['bow', 'c. 64,000 BC', 'Bow and arrow'],
+      ['wheat', 'c. 10,000 BC', 'Farming'], ['anvil', 'c. 5000 BC', 'Copper smelting'], ['wheel', 'c. 3500 BC', 'Wheel'], ['tablet', 'c. 3200 BC', 'Writing'],
+      ['sail', 'c. 3000 BC', 'Sailing ships'], ['pyramid', 'c. 2560 BC', 'Great Pyramid'], ['anvil', 'c. 1200 BC', 'Iron Age'], ['tablet', 'c. 1050 BC', 'Alphabet'],
+      ['coin', 'c. 600 BC', 'Coinage'], ['gear', 'c. 100 BC', 'Antikythera mechanism'], ['scroll', '105 AD', 'Paper'], ['zero', '628 AD', 'Zero as a number'],
+      ['compass', '1088 AD', 'Magnetic compass'], ['clock', 'c. 1300 AD', 'Mechanical clock'], ['press', '1440', 'Printing press'], ['telescope', '1608', 'Telescope'],
+      ['gear', '1642', 'Mechanical calculator'], ['planet', '1687', 'Laws of motion'], ['steam', '1712', 'Steam engine'], ['syringe', '1796', 'Vaccine'],
+      ['battery', '1800', 'Electric battery'], ['punch-card', '1804', 'Punch-card loom'], ['train', '1825', 'Steam railway'], ['gear', '1837', 'Analytical Engine'],
+      ['terminal', '1843', 'First program'], ['bits', '1844', 'Telegraph'], ['gate-and', '1854', 'Boolean logic'], ['telephone', '1876', 'Telephone'],
+      ['bulb', '1879', 'Electric light'], ['car', '1885', 'Automobile'], ['punch-card', '1890', 'Tabulating machine'], ['antenna', '1895', 'Radio'],
+      ['plane', '1903', 'Powered flight'],
+      ['vacuum-tube', '1904', 'Vacuum tube'], ['flask', '1928', 'Penicillin'], ['tape', '1936', 'Turing machine'], ['atom', '1938', 'Nuclear fission'],
+      ['mainframe', '1945', 'ENIAC'], ['transistor', '1947', 'Transistor'], ['dna', '1953', 'DNA double helix'], ['satellite', '1957', 'Sputnik'],
       ['ic-dip', '1958', 'Integrated circuit'], ['rocket', '1969', 'Apollo 11'], ['network', '1969', 'ARPANET'], ['cpu', '1971', 'Microprocessor'],
       ['ethernet', '1973', 'Ethernet'], ['key', '1976', 'Public-key crypto'], ['crt', '1981', 'Personal computer'], ['bits', '1983', 'TCP/IP'],
       ['bug', '1988', 'Morris worm'], ['telescope', '1990', 'Hubble'], ['browser', '1991', 'World Wide Web'], ['search', '1993', 'Mosaic browser'],
@@ -131,6 +142,7 @@
       el.innerHTML = '<i></i><b></b><em></em>'; el.querySelector('i').style.webkitMaskImage = el.querySelector('i').style.maskImage = u;
       el.querySelector('b').textContent = year; el.querySelector('em').textContent = name;
       track.appendChild(el); });
+    track.style.animationDuration = TIMELINE.length * 4.2 + 's'; // constant pace however long the list grows
     proc.appendChild(track);
     const bus = document.createElement('div'); bus.className = 'bus'; proc.appendChild(bus);
     footEl.before(proc); footEl.classList.add('has-procession');

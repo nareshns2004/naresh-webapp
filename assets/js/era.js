@@ -7,7 +7,7 @@
    Toolbox = ML platforms (pods, job spec, data-centre floor) → (AlexNet / CNN interlude) → Book = foundation models on AI supercomputers →
    References = a reading path (bookshelf, papers) → Profiles = code, models & data (attention map, model card) → (Quantum AI interlude) →
    Contact = let's talk (chat bubbles).
-   This file draws each band's skyline (the border above the section), small side-panel diagrams in the margins, and floats a few icons and logos in the margins,
+   This file draws each band's skyline (the border above the section), small side-panel diagrams in the margins, and fills the margins with the icons and logos of that layer of the stack,
    draws the interludes (ANN, RNN, AlexNet, Quantum AI), and runs the fixed bottom-left "stack dial" naming the concept in view.
    Shapes come from a seeded RNG, so every visit draws the same picture. Decoration only: aria-hidden, static under reduced motion.
    Icons: assets/tech/ (drawn for this site, see assets/tech/CREDITS.md). Colours come from each band's CSS variables. */
@@ -401,50 +401,59 @@
   // code + label feed the stack dial (bottom left).
   const ERA = {
     origin:      { code: null, label: 'AI/ML infrastructure', icon: 'neural-net', over: 'constellation',
-      icons: ['neural-net', 'logo:nvidia', 'allreduce', 'logo:pytorch', 'shield', 'logo:huggingface'] },
+      icons: ['neural-net', 'logo:nvidia', 'allreduce', 'logo:pytorch', 'shield', 'logo:huggingface', 'logo:anthropic', 'logo:claude', 'logo:meta', 'logo:googlegemini', 'logo:deepmind', 'logo:mistralai', 'logo:deepseek', 'logo:qwen', 'logo:vllm', 'logo:ray', 'logo:kubernetes', 'logo:ollama', 'gpu', 'ai-chip', 'server-rack', 'tensor', 'attention', 'kv-cache'] },
     train:       { code: 'DDP', label: 'Distributed training', icon: 'allreduce', edge: 'ring', side: ['loss', 'ringfail'],
-      icons: ['gradient', 'logo:pytorch', 'gpu', 'logo:nvidia', 'kv-cache', 'logo:vllm', 'lock-chip', 'logo:ray'] },
+      icons: ['gradient', 'logo:pytorch', 'gpu', 'logo:nvidia', 'kv-cache', 'logo:vllm', 'lock-chip', 'logo:ray', 'logo:lightning', 'logo:tensorflow', 'logo:keras', 'logo:huggingface', 'logo:weightsandbiases', 'logo:mlflow', 'logo:python', 'logo:numpy', 'logo:jupyter', 'logo:kubernetes', 'logo:dvc', 'allreduce', 'tensor', 'fiber', 'ssd', 'server-rack', 'neural-net'] },
     ann:         { code: 'ANN', label: 'Artificial neural networks', icon: 'ann', edge: 'activations', over: 'ann', icons: [] },
     probe:       { code: 'PERF', label: 'Telemetry & proof', icon: 'oscilloscope', edge: 'flame', side: ['counters', 'term'],
-      icons: ['oscilloscope', 'logo:linux', 'terminal', 'logo:prometheus', 'nic', 'logo:grafana', 'bug', 'logo:github'] },
+      icons: ['oscilloscope', 'logo:linux', 'terminal', 'logo:prometheus', 'nic', 'logo:grafana', 'bug', 'logo:github', 'logo:opentelemetry', 'logo:jaeger', 'logo:datadog', 'logo:elastic', 'logo:sentry', 'logo:splunk', 'logo:newrelic', 'logo:wireshark', 'logo:gnubash', 'logo:rust', 'logo:go', 'cpu', 'hash', 'gpu', 'ram'] },
     silicon:     { code: 'L1→L5', label: 'The AI-infra stack', icon: 'ai-chip', edge: 'silicon', side: ['layers', 'hbm'],
-      icons: ['ai-chip', 'logo:nvidia', 'wafer', 'logo:amd', 'ram', 'logo:intel', 'tensor', 'logo:google', 'nic', 'logo:samsung', 'cpu', 'logo:arm'] },
+      icons: ['ai-chip', 'logo:nvidia', 'wafer', 'logo:amd', 'ram', 'logo:intel', 'tensor', 'logo:google', 'nic', 'logo:samsung', 'cpu', 'logo:arm', 'logo:qualcomm', 'logo:broadcom', 'logo:apple', 'logo:riscv', 'logo:supermicro', 'logo:dell', 'logo:hp', 'logo:lenovo', 'logo:llvm', 'logo:vulkan', 'logo:cplusplus', 'logo:rust', 'logo:tesla', 'gpu', 'ic-dip', 'transistor', 'photonic', 'fan', 'capacitor', 'quantum-chip', 'ssd'] },
     trust:       { code: 'ZT', label: 'Zero-trust AI infra', icon: 'shield', edge: 'vault', side: ['radar', 'denylog'],
-      icons: ['shield', 'logo:letsencrypt', 'key', 'logo:wireguard', 'fingerprint', 'logo:cloudflare', 'firewall', 'logo:wireshark', 'lock-chip', 'logo:kalilinux', 'hash', 'logo:signal', 'bug'] },
+      icons: ['shield', 'logo:letsencrypt', 'key', 'logo:wireguard', 'fingerprint', 'logo:cloudflare', 'firewall', 'logo:wireshark', 'lock-chip', 'logo:kalilinux', 'hash', 'logo:signal', 'bug', 'logo:paloaltonetworks', 'logo:hashicorp', 'logo:vault', 'logo:githubactions', 'logo:cilium', 'logo:linux', 'logo:opentelemetry', 'logo:akamai', 'bits', 'network'] },
     fabric:      { code: 'SIM', label: 'Interactive models', icon: 'nic', edge: 'fabric', side: ['pktpath', 'fattree'],
-      icons: ['nic', 'logo:nvidia', 'switch', 'logo:cisco', 'fiber', 'logo:cilium', 'network', 'logo:linux'] },
+      icons: ['nic', 'logo:nvidia', 'switch', 'logo:cisco', 'fiber', 'logo:cilium', 'network', 'logo:linux', 'logo:junipernetworks', 'logo:broadcom', 'logo:envoyproxy', 'logo:istio', 'logo:linkerd', 'logo:natsdotio', 'logo:apachekafka', 'logo:cloudflare', 'logo:akamai', 'logo:wireshark', 'router', 'ethernet', 'photonic', 'antenna', 'wifi', 'bits'] },
     rnn:         { code: 'RNN', label: 'Recurrent nets · LSTM', icon: 'rnn', edge: 'series', over: 'rnn', icons: [] },
     platform:    { code: 'K8s', label: 'ML platforms', icon: 'container', edge: 'datacenter', side: ['pods', 'yaml'],
-      icons: ['container', 'logo:kubernetes', 'cloud', 'logo:docker', 'database', 'logo:googlecloud', 'server-rack', 'logo:ray', 'terminal', 'logo:terraform', 'logo:mlflow', 'logo:apacheairflow'] },
+      icons: ['container', 'logo:kubernetes', 'cloud', 'logo:docker', 'database', 'logo:googlecloud', 'server-rack', 'logo:ray', 'terminal', 'logo:terraform', 'logo:mlflow', 'logo:apacheairflow', 'logo:containerd', 'logo:podman', 'logo:helm', 'logo:argo', 'logo:flux', 'logo:rancher', 'logo:etcd', 'logo:ansible', 'logo:pulumi', 'logo:alibabacloud', 'logo:digitalocean', 'logo:vultr', 'logo:hetzner', 'logo:ovh', 'logo:scaleway', 'logo:equinixmetal', 'logo:openstack', 'logo:prefect', 'logo:databricks', 'logo:apachespark', 'logo:snowflake', 'logo:dask', 'logo:minio', 'logo:ceph', 'logo:postgresql', 'logo:redis', 'logo:apachekafka', 'logo:nixos', 'logo:rockylinux', 'logo:ubuntu', 'logo:redhat', 'hdd', 'tape', 'ssd'] },
     deep:        { code: 'CNN', label: 'AlexNet · deep learning on GPUs', icon: 'cnn', edge: 'neurons', over: 'deep', icons: [] },
     cluster:     { code: 'Scale', label: 'Foundation models', icon: 'server-rack', edge: 'superpod',
-      icons: ['gpu', 'logo:nvidia', 'droplet', 'logo:meta', 'fiber', 'logo:googlegemini', 'switch', 'logo:anthropic', 'ai-chip', 'logo:deepmind', 'allreduce', 'logo:mistralai'] },
+      icons: ['gpu', 'logo:nvidia', 'droplet', 'logo:meta', 'fiber', 'logo:googlegemini', 'switch', 'logo:anthropic', 'ai-chip', 'logo:deepmind', 'allreduce', 'logo:mistralai', 'logo:claude', 'logo:deepseek', 'logo:qwen', 'logo:perplexity', 'logo:huggingface', 'logo:alibabacloud', 'logo:amd', 'logo:google', 'logo:tesla', 'logo:supermicro', 'logo:dell', 'logo:paperspace', 'server-rack', 'fan', 'solar', 'fusion', 'wafer', 'tensor'] },
     library:     { code: 'PATH', label: 'Reading path', icon: 'search', edge: 'shelf', side: ['paper', 'path'],
-      icons: ['search', 'logo:github', 'embedding', 'logo:jupyter', 'database', 'logo:huggingface'] },
+      icons: ['search', 'logo:github', 'embedding', 'logo:jupyter', 'database', 'logo:huggingface', 'logo:arxiv', 'logo:kaggle', 'logo:googlecolab', 'logo:wikipedia', 'logo:stackoverflow', 'logo:python', 'logo:pytorch', 'logo:numpy', 'logo:scikitlearn', 'logo:pandas', 'logo:anaconda', 'attention', 'neural-net', 'gradient', 'tensor'] },
     transformer: { code: 'Hub', label: 'Code, models & data', icon: 'attention', edge: 'tokens', side: ['attnmap', 'card'],
-      icons: ['attention', 'logo:github', 'kv-cache', 'logo:huggingface', 'embedding', 'logo:git'] },
-    quantum:     { code: 'QML', label: 'Quantum AI', icon: 'quantum-circuit', edge: 'wave', over: 'quantum', icons: ['quantum-circuit', 'logo:qiskit', 'qubit', 'logo:google'] },
-    next:        { code: 'Talk', label: 'Let’s talk', icon: 'chat', edge: 'chat', icons: ['chat', 'globe', 'network', 'sparkle'] },
+      icons: ['attention', 'logo:github', 'kv-cache', 'logo:huggingface', 'embedding', 'logo:git', 'logo:vllm', 'logo:ollama', 'logo:onnx', 'logo:replicate', 'logo:modal', 'logo:bentoml', 'logo:fastapi', 'logo:gradio', 'logo:streamlit', 'logo:langchain', 'logo:qdrant', 'logo:milvus', 'logo:redis', 'logo:pandas', 'logo:polars', 'logo:apachearrow', 'logo:duckdb', 'logo:githubcopilot', 'logo:cursor', 'logo:ultralytics', 'logo:opencv', 'logo:paddlepaddle', 'tensor', 'chat', 'sparkle', 'embedding'] },
+    quantum:     { code: 'QML', label: 'Quantum AI', icon: 'quantum-circuit', edge: 'wave', over: 'quantum', icons: ['quantum-circuit', 'logo:qiskit', 'qubit', 'logo:google', 'cryostat', 'quantum-chip', 'atom', 'photonic'] },
+    next:        { code: 'Talk', label: 'Let’s talk', icon: 'chat', edge: 'chat', icons: ['chat', 'globe', 'network', 'sparkle', 'email', 'phone', 'laptop', 'terminal'] },
   };
   const LOGO = { amd: '#ED1C24', anthropic: null, apacheairflow: '#017CEE', arm: '#0091BD', cilium: '#F8C517', cisco: '#1BA0D7', cloudflare: '#F38020', deepmind: '#4285F4',
     docker: '#2496ED', git: '#F05032', github: null, google: '#4285F4', googlecloud: '#4285F4', googlegemini: '#8E75B2', grafana: '#F46800', huggingface: '#FFD21E',
     intel: '#0071C5', jupyter: '#F37626', kalilinux: '#557C94', kubernetes: '#326CE5', letsencrypt: '#2C6CB0', linux: '#FCC624', meta: '#0467DF', mistralai: '#FA520F',
     mlflow: '#0194E2', nvidia: '#76B900', prometheus: '#E6522C', pytorch: '#EE4C2C', qiskit: '#6929C4', ray: '#028CF0', samsung: '#1428A0', signal: '#3B45FD',
-    terraform: '#844FBA', vllm: '#30A2FF', wireguard: '#88171A', wireshark: '#1679A7' };
+    terraform: '#844FBA', vllm: '#30A2FF', wireguard: '#88171A', wireshark: '#1679A7',
+    claude: '#D97757', deepseek: '#5786FE', qwen: '#6950EF', jaeger: '#66CFE3', datadog: '#632CA6', elastic: '#005571', sentry: '#362D59', newrelic: '#1CE783', broadcom: '#E31837', hp: '#0096D6', lenovo: '#E2231A', vulkan: '#A41E22', paloaltonetworks: '#F04E23', vault: '#FFEC6E', githubactions: '#2088FF', junipernetworks: '#84B135', istio: '#466BB0', linkerd: '#2BEDA7', natsdotio: '#27AAE1', akamai: '#0096D6', podman: '#892CA0', helm: '#0F1689', argo: '#EF7B4D', flux: '#5468FF', rancher: '#0075A8', etcd: '#419EDA', pulumi: '#8A3391', digitalocean: '#0080FF', vultr: '#007BFC', hetzner: '#D50C2D', ovh: '#123F6D', scaleway: '#4F0599', equinixmetal: '#ED2224', openstack: '#ED1944', dvc: '#13ADC7', snowflake: '#29B5E8', dask: '#FC6E6B', minio: '#C72E49', modal: '#7FEE64', streamlit: '#FF4B4B', qdrant: '#DC244C', milvus: '#00A1EA', polars: '#0075FF', duckdb: '#FFC800', arxiv: '#B31B1B', zig: '#F7A41D', nixos: '#5277C3', rockylinux: '#10B981', lightning: '#792EE5', tensorflow: '#FF6F00', keras: '#D00000', weightsandbiases: '#FFBE00', python: '#3776AB', numpy: '#4DABCF', opentelemetry: '#F5A800', rust: null, go: '#00ADD8', qualcomm: '#3253DC', apple: null, riscv: '#F9B21D', supermicro: '#2B5DA6', dell: '#007DB8', cplusplus: '#00599C', tesla: '#CC0000', envoyproxy: '#AC6199', apachekafka: null, alibabacloud: '#FF6A00', apachespark: '#E25A1C', databricks: '#FF3621', ceph: '#EF5C55', postgresql: '#4169E1', redis: '#FF4438', ubuntu: '#E95420', redhat: '#EE0000', ansible: null, perplexity: '#1FB8CD', kaggle: '#20BEFF', googlecolab: '#F9AB00', wikipedia: null, stackoverflow: '#F58025', scikitlearn: '#F7931E', pandas: '#150458', anaconda: '#44A833', ollama: null, onnx: null, fastapi: '#009688', gradio: '#F97316', langchain: '#1C3C3C', opencv: '#5C3EE8', paddlepaddle: '#0062B0', gnubash: '#4EAA25', ultralytics: '#111F68' };
   const SPIN = new Set(['qubit']);
   const PULSE = new Set(['shield', 'allreduce', 'neural-net']);
   const url = f => `url("${new URL(A + f + '.svg', document.baseURI).href}")`;
 
-  // margin-only: left or right gutter, lower part of the band when side panels hold the top
-  const float = (scene, era, r) => {
-    era.icons.forEach((f, i) => {
-      const left = i % 2 === 0, x = left ? between(r, 1, 8) : between(r, 92, 98.5), y = n(between(r, era.side ? 52 : 6, 92));
-      const common = `left:${n(x)}%;top:${y}%;--d:${n(between(r, 0, 9))}s;--dx:${n(between(r, -10, 10))}px`;
-      if (f.startsWith('logo:')) { const id = f.slice(5), sz = n(between(r, 26, 36));
-        scene.insertAdjacentHTML('beforeend', `<svg class="tlg ti-m" style="${common};width:${sz}px;height:${sz}px;--c:${LOGO[id] || 'var(--deep)'};--t:${n(between(r, 12, 18))}s" aria-hidden="true" focusable="false"><use href="assets/icons/tech-logos.svg#${id}"/></svg>`);
+  // margin-only: a jittered grid filling both gutters (the space outside the 1120px reading column), never over text.
+  // Items alternate left/right and inner/outer sub-column; the first 12 show from 1280px, the rest (.ti-x) from 1440px.
+  // Tall sections cycle through their list again so the gutters stay full (about one item per 50px of height per gutter).
+  const float = (scene, era, r, h) => {
+    if (!era.icons.length) return;
+    const N = Math.max(era.icons.length, Math.round(h / 25)), rows = Math.ceil(N / 4), top = era.side ? 300 : 24;
+    Array.from({ length: N }, (_, i) => era.icons[i % era.icons.length]).forEach((f, i) => {
+      const left = i % 2 === 0, outer = (i >> 1) % 2 === 0, row = i >> 2;
+      const gx = n(outer ? between(r, 0.08, 0.38) : between(r, 0.46, 0.74));   // position across the gutter, 0 = page edge
+      const x = left ? `calc((100% - var(--max)) / 2 * ${gx})` : `calc(100% - (100% - var(--max)) / 2 * ${gx} - 40px)`;
+      const y = `calc(${top}px + (100% - ${top + 60}px) * ${n((row + between(r, 0.1, 0.9)) / rows * 1000) / 1000})`;
+      const extra = i >= 12 ? ' ti-x' : '';
+      const common = `left:${x};top:${y};--d:${n(between(r, 0, 9))}s;--dx:${n(between(r, -10, 10))}px`;
+      if (f.startsWith('logo:')) { const id = f.slice(5), sz = n(between(r, 24, 34));
+        scene.insertAdjacentHTML('beforeend', `<svg class="tlg ti-m${extra}" style="${common};width:${sz}px;height:${sz}px;--c:${LOGO[id] || 'var(--deep)'};--t:${n(between(r, 12, 18))}s" aria-hidden="true" focusable="false"><use href="assets/icons/tech-logos.svg#${id}"/></svg>`);
         return; }
-      const el = document.createElement('i'), sz = n(between(r, 32, 48));
-      el.className = 'ti ti-m' + (SPIN.has(f) ? ' ti-spin' : '') + (PULSE.has(f) ? ' ti-pulse' : '');
+      const el = document.createElement('i'), sz = n(between(r, 28, 40));
+      el.className = 'ti ti-m' + extra + (SPIN.has(f) ? ' ti-spin' : '') + (PULSE.has(f) ? ' ti-pulse' : '');
       el.style.webkitMaskImage = el.style.maskImage = url(f);
       el.style.cssText += `${common};width:${sz}px;height:${sz}px;--t:${n(between(r, SPIN.has(f) ? 30 : 11, SPIN.has(f) ? 50 : 17))}s`;
       scene.appendChild(el); });
@@ -459,7 +468,7 @@
     const scene = document.createElement('div'); scene.className = 'scene'; scene.setAttribute('aria-hidden', 'true');
     if (era.over) { const [h, body, pos] = OVER[era.over](r); scene.insertAdjacentHTML('beforeend', svg(h, body, 'over', pos)); }
     if (era.side) era.side.forEach((k, j) => scene.insertAdjacentHTML('beforeend', `<div class="side side-${j ? 'r' : 'l'}">${SIDE[k](r)}</div>`));
-    float(scene, era, r);
+    float(scene, era, r, sec.offsetHeight);
     sec.prepend(scene);
   });
 
