@@ -290,7 +290,7 @@ a.card:hover { border-color: var(--ink); transform: translateY(-2px); }
 }
 .art-credit { flex-basis: 100%; font-size: 0.68rem; color: var(--text-dim); }
 .art-credit a { color: inherit; }
-/* the timeline rail: computing history scrolling forward in time, above every footer */
+/* the timeline rail: human technological history scrolling forward in time, above every footer */
 .timeline-rail { position: relative; margin-top: 5rem; padding: 0.5rem 0 1.1rem; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .timeline-rail .track { display: flex; width: max-content; animation: march 160s linear infinite; }

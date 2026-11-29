@@ -151,7 +151,7 @@
 .ti-spin { animation: spin var(--t, 30s) linear infinite; }
 .ti-pulse { animation: pulse 3.2s ease-in-out infinite alternate, float var(--t, 9s) ease-in-out infinite alternate; }
 .tlg {
-  position: absolute; display: block; fill: var(--c, var(--deep)); opacity: 0.42;
+  position: absolute; display: block; fill: var(--c, var(--deep)); opacity: 0.38;
   animation: float var(--t, 10s) ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1);
 }
 @keyframes float { from { translate: 0 0; rotate: -2deg; } to { translate: var(--dx, 8px) -10px; rotate: 2deg; } }
@@ -208,6 +208,7 @@
 @keyframes dialflip { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 
 @media (max-width: 1279px) { .ti-m { display: none; } }
+@media (max-width: 1439px) { .ti-x { display: none; } }
 @media (max-width: 860px) {
   .era-dial { left: 0.6rem; bottom: 0.6rem; padding: 0.35rem 0.6rem 0.4rem 0.45rem; }
   .era-dial i { width: 22px; height: 22px; } .era-dial .yr { font-size: 0.9rem; } .era-dial .hint { display: none; }
