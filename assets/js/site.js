@@ -159,8 +159,8 @@
   const href = h => onHome && h.startsWith('#') ? h : new URL('index.html' + h, ROOT).href;
   const ext = u => ({ go: () => window.open(u, '_blank', 'noopener') });
   const items = [
-    ...[['Work', '#work'], ['Core stack', '#stack'], ['Security · threat map', '#security'], ['Writing', '#writing'], ['Evidence', '#evidence'],
-        ['Toolbox', '#foundations'], ['Profiles', '#profiles'], ['Book: AI/ML Infrastructure Engineering', '#book'], ['References: AI/ML infra curriculum & papers', '#references'], ['Contact', '#contact']]
+    ...[['Work', '#work'], ['Evidence', '#evidence'], ['Core stack', '#stack'], ['Security · threat map', '#security'], ['Writing', '#writing'],
+        ['Toolbox', '#foundations'], ['Book: AI/ML Infrastructure Engineering', '#book'], ['References: AI/ML infra curriculum & papers', '#references'], ['Profiles', '#profiles'], ['Contact', '#contact']]
       .map(([t, h]) => ({ k: 'section', t, go: () => { location.href = href(h); } })),
     ...(window.POSTS || []).map(p => ({ k: p.tag, t: p.title, go: () => { location.href = new URL(p.url, ROOT).href; } })),
     { k: 'repo', t: 'goodput: fault-tolerant training orchestrator', ...ext('https://github.com/nareshns2004/goodput-fault-tolerant-training-orchestrator') },
