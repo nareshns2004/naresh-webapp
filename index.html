@@ -163,9 +163,9 @@
 </section>
 
 <!-- THREE PROBLEMS -->
-<section class="section" id="work" data-era="transistor">
+<section class="section" id="work" data-era="train">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/transistor.svg);mask-image:url(assets/tech/transistor.svg)" aria-hidden="true"></span>Work<span class="era-tag"><b>1947</b> · Transistor</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/allreduce.svg);mask-image:url(assets/tech/allreduce.svg)" aria-hidden="true"></span>Work<span class="era-tag"><b>DDP</b> · Distributed training: data, tensor &amp; pipeline parallel</span></p>
     <h2 class="section-title">Three problems I work on</h2>
     <p class="section-lede">AI lab infrastructure splits along three lines: keep the job running, make each GPU-hour count, and make sure nobody else gets to use either. Kernel and fabric depth is the foundation for all three.</p>
   </div>
@@ -263,15 +263,15 @@
   </figure>
 </section>
 
-<!-- 1958: a decorative interlude (no content): an integrated circuit cut open, its die wired out to the pins -->
-<div class="interlude" data-era="ic" aria-hidden="true"><p class="interlude-label">1958 · Integrated circuit: a whole circuit on one chip</p></div>
+<!-- ANN: a decorative interlude (no content): a multilayer perceptron, forward signals and backprop, one neuron zoomed in -->
+<div class="interlude" data-era="ann" aria-hidden="true"><p class="interlude-label">ANN · Artificial neural networks: weighted sums, activations, backpropagation</p></div>
 
 <!-- CORE STACK -->
 <!-- Logos: Simple Icons (CC0) sprite in assets/icons/stack.svg; technologies without one use a mono monogram.
      A tile links only to work that actually uses it (repo or post); no ratings, by design (CLAUDE.md). -->
-<section class="section" id="stack" data-era="cpu">
+<section class="section" id="stack" data-era="silicon">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/cpu.svg);mask-image:url(assets/tech/cpu.svg)" aria-hidden="true"></span>Core stack<span class="era-tag"><b>1971</b> · Microprocessor</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/ai-chip.svg);mask-image:url(assets/tech/ai-chip.svg)" aria-hidden="true"></span>Core stack<span class="era-tag"><b>L1→L5</b> · AI accelerators, silicon to serving</span></p>
     <h2 class="section-title">GPU networking &amp; distributed systems, from silicon to serving</h2>
     <p class="section-lede">Five layers, one job: move bytes between GPUs fast, notice the moment they stop, and keep them yours. A tile with a link opens the repo or post where I use it. No ratings: the work is the rating.</p>
   </div>
@@ -349,9 +349,9 @@
 </section>
 
 <!-- SECURITY: THREAT MAP -->
-<section class="section" id="security" data-era="crypto">
+<section class="section" id="security" data-era="trust">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/shield.svg);mask-image:url(assets/tech/shield.svg)" aria-hidden="true"></span>Security<span class="era-tag"><b>1976</b> · Public-key crypto → cyber security</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/shield.svg);mask-image:url(assets/tech/shield.svg)" aria-hidden="true"></span>Security<span class="era-tag"><b>ZT</b> · Zero trust for GPU fabrics, models &amp; agents</span></p>
     <h2 class="section-title">The AI-infra attack surface, layer by layer</h2>
     <p class="section-lede">Pick a layer. Each one shows what goes wrong, the controls I design for, and the public incidents that already happened there, each linked to its advisory or CVE.</p>
   </div>
@@ -367,9 +367,9 @@
 </section>
 
 <!-- WRITING -->
-<section class="section" id="writing" data-era="web">
+<section class="section" id="writing" data-era="fabric">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/browser.svg);mask-image:url(assets/tech/browser.svg)" aria-hidden="true"></span>Writing<span class="era-tag"><b>1991</b> · World Wide Web</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/nic.svg);mask-image:url(assets/tech/nic.svg)" aria-hidden="true"></span>Writing<span class="era-tag"><b>RDMA</b> · GPU fabrics: RoCE, InfiniBand, rail topologies</span></p>
     <h2 class="section-title">Simulators, capacity models &amp; threat models</h2>
     <p class="section-lede">Each post runs in the browser: break a ring, size a KV transfer, disassemble a malicious checkpoint, measure an agent’s blast radius. Every model states its assumptions.</p>
   </div>
@@ -392,15 +392,15 @@
   </div>
 </section>
 
-<!-- THE INTERNET REVOLUTION: a decorative interlude (no content): a wired globe, browsers, email, search, undersea fibre -->
-<div class="interlude" data-era="internet" aria-hidden="true"><p class="interlude-label">1990s · The internet revolution: browsers, email, search and undersea fibre wire up the world</p></div>
+<!-- RNN: a decorative interlude (no content): a recurrent cell folded, then unrolled through time as LSTM cells with gates -->
+<div class="interlude" data-era="rnn" aria-hidden="true"><p class="interlude-label">RNN · LSTM: networks with memory, unrolled through time</p></div>
 
 <!-- UPSTREAM & EVIDENCE -->
 <!-- TODO(naresh): add upstream entries with links: vLLM PR, the cudagraph padding issue, the libbpf BTF fix.
      The previous "Achievements" (14 Mpps XDP classifier, 1.8 μs RDMA write, LFD460 top 5%) were removed: no evidence links. -->
-<section class="section" id="evidence" data-era="gpu">
+<section class="section" id="evidence" data-era="kernel">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/gpu.svg);mask-image:url(assets/tech/gpu.svg)" aria-hidden="true"></span>Upstream &amp; evidence<span class="era-tag"><b>1999</b> · The GPU</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/gpu.svg);mask-image:url(assets/tech/gpu.svg)" aria-hidden="true"></span>Upstream &amp; evidence<span class="era-tag"><b>CUDA</b> · GPU kernels, HBM &amp; NVLink</span></p>
     <h2 class="section-title">Things you can run or read</h2>
     <p class="section-lede">Each entry says what problem it addresses and links to the source.</p>
   </div>
@@ -437,9 +437,9 @@
 </section>
 
 <!-- FOUNDATIONS / TOOLBOX -->
-<section class="section" id="foundations" data-era="cloud">
+<section class="section" id="foundations" data-era="platform">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/cloud.svg);mask-image:url(assets/tech/cloud.svg)" aria-hidden="true"></span>Toolbox<span class="era-tag"><b>2006</b> · The cloud</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/container.svg);mask-image:url(assets/tech/container.svg)" aria-hidden="true"></span>Toolbox<span class="era-tag"><b>K8s</b> · Cloud-native ML platforms: Kubernetes, Ray, Slurm</span></p>
     <h2 class="section-title">Skill → the artifact that shows it</h2>
     <p class="section-lede">No self-ratings. Each area links to the repo or write-up behind it, with an honest stage.</p>
   </div>
@@ -509,13 +509,13 @@
   </div>
 </section>
 
-<!-- 2012: a decorative interlude (no content): a convolutional network, image → feature maps → dense layers -->
+<!-- CNN / AlexNet (2012): a decorative interlude (no content): a convolutional network, image → feature maps → dense layers -->
 <div class="interlude" data-era="deep" aria-hidden="true"><p class="interlude-label">2012 · AlexNet: deep learning trained on two GPUs</p></div>
 
 <!-- PROFILES -->
 <section class="section" id="profiles" data-era="transformer">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/attention.svg);mask-image:url(assets/tech/attention.svg)" aria-hidden="true"></span>Profiles<span class="era-tag"><b>2017</b> · The Transformer</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/attention.svg);mask-image:url(assets/tech/attention.svg)" aria-hidden="true"></span>Profiles<span class="era-tag"><b>Attn</b> · Transformers &amp; the model hubs</span></p>
     <h2 class="section-title">Where the work lives</h2>
   </div>
 
@@ -544,7 +544,7 @@
      When a pre-order page or mailing list exists, point the primary button at it. -->
 <section class="section" id="book" data-era="cluster">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/server-rack.svg);mask-image:url(assets/tech/server-rack.svg)" aria-hidden="true"></span>The book<span class="era-tag"><b>2020</b> · Foundation models on AI supercomputers</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/server-rack.svg);mask-image:url(assets/tech/server-rack.svg)" aria-hidden="true"></span>The book<span class="era-tag"><b>Scale</b> · Foundation models on AI supercomputers</span></p>
     <h2 class="section-title">I’m writing the book I wanted when I started: AI/ML infrastructure, one layer at a time</h2>
   </div>
 
@@ -600,7 +600,7 @@
      TODO(naresh): prune or add; keep each entry to a public course page, publisher page, free edition or companion repo. -->
 <section class="section" id="references" data-era="llm">
   <div class="section-head">
-    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/chat.svg);mask-image:url(assets/tech/chat.svg)" aria-hidden="true"></span>References<span class="era-tag"><b>2022</b> · ChatGPT, Claude &amp; LLMs</span></p>
+    <p class="section-kicker"><span class="kicker-icon" style="-webkit-mask-image:url(assets/tech/chat.svg);mask-image:url(assets/tech/chat.svg)" aria-hidden="true"></span>References<span class="era-tag"><b>LLM</b> · LLMs, RAG &amp; agents</span></p>
     <h2 class="section-title">A curriculum for getting into AI/ML infrastructure</h2>
     <p class="section-lede">The books, courses, repos and papers I’d hand anyone starting out, in the order I’d read them: bottom of the stack first, the same order as <a href="#book">the book</a>. Every link goes to a course page, the publisher, a free edition or the code.</p>
   </div>
@@ -745,8 +745,8 @@
 </section>
 
 <!-- CONTACT -->
-<!-- QUANTUM: a decorative interlude (no content): a dilution refrigerator and its qubit chip, Bloch spheres, a qubit lattice -->
-<div class="interlude" data-era="quantum" aria-hidden="true"><p class="interlude-label">Now · Quantum computing: qubit chips cooled colder than outer space</p></div>
+<!-- QUANTUM AI: a decorative interlude (no content): a dilution refrigerator and its qubit chip, Bloch spheres, a variational quantum circuit -->
+<div class="interlude" data-era="quantum" aria-hidden="true"><p class="interlude-label">Quantum AI · qubits, entanglement and variational circuits for machine learning</p></div>
 
 <section class="section" id="contact" data-era="next">
   <div class="card contact reveal">
