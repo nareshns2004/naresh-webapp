@@ -122,15 +122,7 @@
 [data-era="ann"] {
   --band-bg: radial-gradient(40% 55% at 30% 50%, color-mix(in srgb, #39C5E0 12%, transparent), transparent 70%),
              radial-gradient(30% 45% at 80% 45%, color-mix(in srgb, #5B6EE1 12%, transparent), transparent 70%), var(--band); }
-.interlude/* ─── side panels: margin diagrams beside the section head (wide screens only) ─── */
-.side { position: absolute; top: 8.5rem; width: 140px; line-height: 1; opacity: 0.85; }
-.side-l { left: calc(50% - var(--max) / 2 - 150px); }
-.side-r { right: calc(50% - var(--max) / 2 - 150px); }
-.side svg { display: block; overflow: visible; }
-.sweep { transform-origin: 70px 70px; animation: spin 6s linear infinite; }
-@media (max-width: 1429px) { .side { display: none; } }
-
-[data-era="ann"] { height: 600px; }
+.interlude[data-era="ann"] { height: 600px; }
 [data-era="rnn"] {
   --band-bg: radial-gradient(55% 50% at 55% 50%, color-mix(in srgb, #7A5FD6 12%, transparent), transparent 70%), var(--band); }
 .interlude[data-era="rnn"] { height: 620px; }
@@ -187,33 +179,8 @@
 .problems > :nth-child(2) { --wm: url(../tech/kv-cache.svg); }
 .problems > :nth-child(3) { --wm: url(../tech/lock-chip.svg); }
 
-/* ─── the stack dial: a fixed badge naming the concept in view ─── */
-.era-dial {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 40; pointer-events: none;
-  display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.1rem 0.6rem;
-  padding: 0.5rem 0.8rem 0.55rem 0.6rem; border-radius: 10px; border: 1px solid var(--rule-strong);
-  background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.35); font-family: var(--font-mono); color: var(--ink);
-  transition: opacity 0.4s;
-}
-.era-dial i { grid-row: span 2; width: 28px; height: 28px; background: var(--dial, var(--signal)); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-.era-dial .yr { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-.era-dial .nm { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); }
-.era-dial .ticks { grid-column: 1 / -1; display: flex; gap: 3px; margin-top: 0.35rem; }
-.era-dial .ticks b { flex: 1; height: 3px; min-width: 8px; border-radius: 2px; background: var(--rule-strong); transition: background 0.3s; }
-.era-dial .ticks b.on { background: var(--dial, var(--signal)); }
-.era-dial .hint { grid-column: 1 / -1; font-size: 0.6rem; color: var(--graphite); letter-spacing: 0.06em; margin-top: 0.25rem; }
-.era-dial.moved .hint { display: none; }
-.era-dial.flip .yr, .era-dial.flip .nm { animation: dialflip 0.45s ease-out; }
-@keyframes dialflip { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
-
 @media (max-width: 1279px) { .ti-m { display: none; } }
 @media (max-width: 1439px) { .ti-x { display: none; } }
-@media (max-width: 860px) {
-  .era-dial { left: 0.6rem; bottom: 0.6rem; padding: 0.35rem 0.6rem 0.4rem 0.45rem; }
-  .era-dial i { width: 22px; height: 22px; } .era-dial .yr { font-size: 0.9rem; } .era-dial .hint { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .ti, .tlg, .sig, .led, .sweep { animation: none !important; }
 }
-@media print, (max-width: 600px) { .era-dial { display: none; } }
