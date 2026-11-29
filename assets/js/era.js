@@ -1,13 +1,14 @@
-/* era.js (index.html only): the time-machine layer.
-   Scrolling the homepage travels forward through computing history. Every section is an era band (data-era):
-   (hero) → 1947 transistor → (1958 integrated circuit) → 1971 microprocessor → 1976 public-key crypto / cyber security → 1991 the web →
-   (the internet revolution) → 1999 GPU → 2006 cloud → (2012 AlexNet) → 2017 Transformer → 2020 foundation models →
-   2022 ChatGPT, Claude & LLMs → (quantum, now) → the future.
-   Blockchain (2009) stays small: floating icons in the Security era and a stop on the footer timeline rail.
-   Every era matches its section: Security is the cyber-security era, Writing the web, References the LLM era.
-   This file draws each era's skyline (the border above the section), floats that era's technology icons and emoji,
-   draws the four interludes (integrated circuit, internet, AlexNet, quantum), and runs the fixed "time machine" dial. Shapes come from a seeded RNG, so every
-   visit draws the same picture. Decoration only: aria-hidden, static under reduced motion.
+/* era.js (index.html only): the AI/ML-infrastructure layer.
+   Scrolling the homepage walks through the concepts this site is about. Every section is a concept band (data-era)
+   chosen to match what the section says:
+   (hero: neural constellation) → Work = distributed training (ring all-reduce) → (ANN interlude) → Core stack = AI accelerators,
+   silicon to serving → Security = zero trust for AI infra → Writing = GPU fabrics (RDMA, leaf-spine, rails) → (RNN / LSTM interlude) →
+   Evidence = GPU kernels (CUDA, Triton, HBM) → Toolbox = cloud-native ML platforms → (2012 AlexNet / CNN interlude) →
+   Profiles = Transformers & model hubs → Book = foundation models on AI supercomputers → References = LLMs, RAG & agents →
+   (Quantum AI interlude) → Contact = what comes next (optical interconnects, quantum, gigawatt AI).
+   This file draws each band's skyline (the border above the section), floats its icons, emoji and technology / company logos,
+   draws the interludes (ANN, RNN, AlexNet, Quantum AI), and runs the fixed bottom-left "stack dial" naming the concept in view.
+   Shapes come from a seeded RNG, so every visit draws the same picture. Decoration only: aria-hidden, static under reduced motion.
    Icons: assets/tech/ (drawn for this site, see assets/tech/CREDITS.md). Colours come from each band's CSS variables. */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,30 +36,48 @@
 
   /* ── skylines: each returns [height, svg body] ── */
   const EDGE = {
-    // 1947: transistors (TO-92 cans), resistors and capacitors on a circuit board
-    dip(r) { const h = 140; let b = '';
-      for (let i = 0; i < 4; i++) b += trace(r, 40 + i * 18, '--back', 2);
-      for (let x = 8; x < W; x += between(r, 30, 70)) b += C(x, between(r, 30, 110), 3, '--back');
-      for (let x = -20; x < W + 40;) {
-        const kind = r();
-        if (kind < 0.55) { const w = between(r, 70, 170), hh = between(r, 20, 30), y = 118 - hh;
-          for (let px = x + 8; px < x + w - 6; px += 12) b += R(px, 116, 4, 8, '--back2');
-          b += R(x, y, w, hh, '--deep', 'rx="2"') + `<circle cx="${n(x + 10)}" cy="${n(y + hh / 2)}" r="4" ${fill('--back2')}/>`; x += w + between(r, 18, 50); }
-        else if (kind < 0.8) { const w = 36; b += S(`M${n(x)} 118v-10h6M${n(x + w + 12)} 108h-6v10`, '--back2', 2) + R(x + 6, 100, w, 14, '--back2', 'rx="7"');
-          for (let k = 0; k < 3; k++) b += R(x + 14 + k * 8, 100, 3, 14, '--deep', 'opacity=".55"'); x += w + 40; }
-        else { const hh = between(r, 30, 46); b += R(x, 118 - hh, 22, hh, '--deep', 'rx="4"') + R(x, 118 - hh, 22, 5, '--back2', 'rx="2"') + R(x + 6, 118 - hh + 8, 3, hh - 14, '--back2', 'opacity=".7"'); x += 60; }
-      }
-      return [h, b + base(122, h)]; },
-    // 1958: a skyline of DIP chips standing on a board, pins down both sides, traces carrying signals behind them
-    pins(r) { const h = 150; let b = '';
-      for (let i = 0; i < 3; i++) b += trace(r, 30 + i * 22, '--back', 2);
-      for (let x = -20; x < W + 40;) { const w = between(r, 70, 150), hh = between(r, 26, 46), y = 130 - hh;
-        for (let px = x + 8; px < x + w - 6; px += 11) b += R(px, y - 6, 5, 7, '--back2', 'rx="1"') + R(px, 129, 5, 6, '--back2', 'rx="1"');
-        b += R(x, y, w, hh, '--deep', 'rx="3"') + `<path d="M${n(x)} ${n(y + hh / 2 - 6)}a6 6 0 0 1 0 12z" ${fill('--band')}/>` + C(x + 12, y + 8, 2.2, '--back2');
-        if (r() < 0.5) b += led(r, x + w - 10, y + 8, 2.2);
-        x += w + between(r, 18, 44); }
-      return [h, b + base(134, h)]; },
-    // 1971: a die floorplan drawn as a city: logic blocks, SRAM arrays, bond wires to the pads
+    // distributed training: GPU nodes in a ring, gradient chunks hopping node to node, the ring closing overhead (ring all-reduce)
+    ring(r) { const h = 170, g = 150; let b = '', cs = [];
+      for (let x = -10; x < W + 40;) { const w = between(r, 74, 104), hh = between(r, 38, 58), y = g - hh; cs.push([x + w / 2, y]);
+        b += R(x, y, w, hh, '--deep', 'rx="4"') + R(x + 5, y + 5, w - 10, 7, '--back2', 'rx="2" opacity=".8"');
+        for (let k = 0; k < 4; k++) b += R(x + 6 + k * (w - 12) / 4, y + 16, (w - 12) / 4 - 4, hh - 24, '--back2', 'rx="2" opacity=".55"');
+        b += led(r, x + w - 9, y + 8.5, 1.8); x += w + between(r, 36, 60); }
+      cs.forEach(([x, y], i) => { const q = cs[i + 1]; if (!q) return; const d = `M${n(x + 14)} ${n(y)}Q${n((x + q[0]) / 2)} ${n(Math.min(y, q[1]) - 46)} ${n(q[0] - 14)} ${n(q[1])}`;
+        b += S(d, '--back2', 1.8) + SIG(d, 3, '8 120', r); b += `<path d="M${n(q[0] - 20)} ${n(q[1] - 7)}l6 7 2-9" style="fill:none;stroke:var(--back2)" stroke-width="1.8"/>`; });
+      const d = `M${n(cs[cs.length - 1][0])} ${n(cs[cs.length - 1][1])}V14H${n(cs[0][0])}V${n(cs[0][1])}`;
+      return [h, S(d, '--back', 2.2, 'stroke-dasharray="2 6"') + SIG(d, 2.4, '16 300', r, 0.7) + b + base(g, h)]; },
+    // neural networks: a row of activation functions (ReLU, sigmoid, tanh, GELU, swish) plotted on little axes, weights wired behind
+    activations(r) { const h = 160, g = 140; let b = '';
+      for (let i = 0; i < 3; i++) b += trace(r, 34 + i * 20, '--back', 1.6);
+      const F = [['ReLU', t => Math.max(0, t) / 3], ['σ', t => 1 / (1 + Math.exp(-2 * t))], ['tanh', t => (Math.tanh(t) + 1) / 2],
+        ['GELU', t => (t / (1 + Math.exp(-1.702 * t)) + 0.2) / 3.2], ['swish', t => (t / (1 + Math.exp(-t)) + 0.3) / 3.3]];
+      for (let x = 10, i = Math.floor(r() * 5); x < W; i++) { const [nm, f] = F[i % F.length], w = 118, hh = 72, y = g - hh - 12;
+        b += R(x, y, w, hh + 12, '--band', 'rx="6" opacity=".92"') + `<rect x="${n(x)}" y="${n(y)}" width="${w}" height="${hh + 12}" rx="6" style="fill:none;stroke:var(--back2)" stroke-width="1.4"/>`;
+        b += S(`M${n(x + 10)} ${n(y + hh - 4)}H${n(x + w - 10)}M${n(x + w / 2)} ${n(y + 8)}V${n(y + hh + 2)}`, '--back2', 1);
+        let d = ''; for (let k = 0; k <= 40; k++) { const t = -3 + k * 0.15; d += (d ? 'L' : 'M') + n(x + 10 + k * (w - 20) / 40) + ' ' + n(y + hh - 4 - (hh - 16) * Math.min(1, Math.max(0, f(t)))); }
+        b += S(d, '--deep', 2.6) + T(x + 10, y + hh + 9, nm, 9, '--deep', 'opacity=".85"');
+        x += w + between(r, 26, 60); }
+      return [h, b + base(g, h)]; },
+    // GPU fabric: spine switches overhead, leaf switches, GPU servers below, every leaf wired to every spine (rails glow in colour)
+    fabric(r) { const h = 200, g = 186, RAIL = ['#39C5E0', '#F2C230', '#3CCB7F', '#7FA3FF']; let b = '', sp = [], lf = [];
+      for (let k = 0; k < 7; k++) sp.push(80 + k * (W - 160) / 6);
+      for (let x = 30; x < W; x += between(r, 104, 132)) lf.push(x);
+      lf.forEach(x => sp.forEach(s => { const d = `M${n(x)} 90L${n(s)} 34`; b += S(d, '--back2', 0.9, 'opacity=".55"'); if (r() < 0.08) b += SIG(d, 2, '6 120', r); }));
+      sp.forEach(s => { b += R(s - 40, 18, 80, 16, '--deep', 'rx="3"'); for (let k = 0; k < 8; k++) b += R(s - 34 + k * 9, 23, 6, 5, '--glow', 'opacity=".55"'); });
+      lf.forEach((x, i) => { b += R(x - 30, 90, 60, 14, '--deep', 'rx="3"'); for (let k = 0; k < 6; k++) b += R(x - 25 + k * 8.6, 94, 5.5, 5, '--back2');
+        const hh = between(r, 46, 66), w = 70; b += R(x - w / 2, g - hh, w, hh, '--back2', 'rx="3"');
+        for (let u = g - hh + 6; u < g - 6; u += 10) { b += R(x - w / 2 + 5, u, w - 10, 6, '--deep', 'rx="1" opacity=".5"'); if (r() < 0.5) b += led(r, x + w / 2 - 9, u + 3, 1.4); }
+        for (let k = 0; k < 4; k++) { const c = RAIL[k], sx = x - 15 + k * 10; b += `<path d="M${n(sx)} 104V${n(g - hh)}" style="stroke:${c}" stroke-width="1.8" opacity=".85"/>`; } });
+      return [h, b + base(g, h)]; },
+    // recurrent nets: a chain of cells passing hidden state h(t) along, a time series traced above them
+    series(r) { const h = 170, g = 150; let b = '', pts = [], yv = 60;
+      for (let x = 10; x < W; x += 96) { const y = g - 34; b += R(x, y, 60, 28, '--deep', 'rx="6"') + T(x + 20, y + 19, 'h', 12, '--band') + T(x + 30, y + 22, 't', 8, '--band', 'opacity=".8"');
+        if (x + 96 < W + 60) { const d = `M${n(x + 60)} ${y + 14}H${n(x + 94)}`; b += S(d, '--back2', 2) + SIG(d, 3, '8 40', r) + `<path d="M${n(x + 88)} ${y + 9}l6 5-6 5" style="fill:none;stroke:var(--back2)" stroke-width="2"/>`; }
+        yv = Math.max(24, Math.min(92, yv + between(r, -22, 22))); pts.push([x + 30, yv]); b += S(`M${n(x + 30)} ${y}V${n(yv + 6)}`, '--back', 1.4, 'stroke-dasharray="2 4"'); }
+      const d = pts.map((p, i) => (i ? 'L' : 'M') + n(p[0]) + ' ' + n(p[1])).join('');
+      b += S(d, '--back2', 2.2) + pts.map(([x, y]) => C(x, y, 4, '--deep')).join('');
+      return [h, b + base(g, h)]; },
+    // AI accelerators: a die floorplan drawn as a city: logic blocks, SRAM arrays, bond wires to the pads
     silicon(r) { const h = 170; let b = '';
       for (let x = -20; x < W + 40;) { const w = between(r, 40, 110), hh = between(r, 40, 110); b += R(x, 150 - hh, w, hh, '--back'); x += w + between(r, 2, 10); }
       for (let x = -10; x < W + 40;) { const w = between(r, 50, 130), hh = between(r, 24, 70), y = 150 - hh; b += R(x, y, w, hh, '--back2');
@@ -68,28 +87,6 @@
         x += w + between(r, 4, 14); }
       for (let x = 10; x < W; x += 26) b += R(x, 152, 14, 8, '--deep', 'opacity=".75"');
       return [h, b + base(160, h)]; },
-    // 1969–1983: radio towers, a packet-switched mesh, packets in flight
-    mesh(r) { const h = 160; let b = '', nodes = [];
-      for (let x = 20; x < W; x += between(r, 70, 130)) nodes.push([x, between(r, 30, 110)]);
-      nodes.forEach((p, i) => { [1, 2].forEach(k => { const q = nodes[i + k]; if (q && (k === 1 || r() < 0.5)) {
-        const d = `M${n(p[0])} ${n(p[1])}L${n(q[0])} ${n(q[1])}`; b += S(d, '--back2', 1.6) + SIG(d, 2.4, '6 234', r); } }); });
-      nodes.forEach(([x, y]) => b += C(x, y, 5, '--deep') + C(x, y, 9, '--deep', 'opacity=".15"'));
-      [[110, 70], [560, 90], [980, 64], [1330, 84]].forEach(([x, th]) => {
-        b += S(`M${x - th * 0.22} 150L${x} ${150 - th}L${x + th * 0.22} 150M${x - th * 0.15} ${150 - th * 0.33}H${x + th * 0.15}M${x - th * 0.08} ${150 - th * 0.66}H${x + th * 0.08}M${x - th * 0.15} ${150 - th * 0.33}L${x + th * 0.08} ${150 - th * 0.66}`, '--deep', 2.2);
-        b += C(x, 150 - th - 4, 3.5, '--deep') + S(`M${x - 12} ${150 - th - 12}a16 16 0 0 0 0 16M${x + 12} ${150 - th - 12}a16 16 0 0 1 0 16`, '--deep', 1.6, 'opacity=".7"'); });
-      return [h, b + base(150, h)]; },
-    // 1991: the desk where the web arrived: CRTs, beige towers, keyboards, a mouse
-    desks(r) { const h = 150; let b = '';
-      for (let x = -20; x < W + 40;) { const k = r();
-        if (k < 0.45) { const w = between(r, 70, 92), hh = w * 0.78, y = 120 - hh - 12;
-          b += R(x, y, w, hh, '--deep', 'rx="8"') + R(x + 8, y + 8, w - 16, hh - 20, '--back', 'rx="6"') + S(`M${n(x + 16)} ${n(y + 20)}l6 4-6 4M${n(x + 26)} ${n(y + 30)}h12`, '--glow', 2.2);
-          b += R(x + w / 2 - 12, 108, 24, 12, '--deep') + R(x + 6, 120 - 4, w - 12, 4, '--back2'); x += w + between(r, 14, 30); }
-        else if (k < 0.7) { const hh = between(r, 64, 84); b += R(x, 120 - hh, 30, hh, '--back2', 'rx="2"') + R(x + 5, 128 - hh, 20, 4, '--deep') + R(x + 5, 136 - hh, 20, 4, '--deep') + led(r, x + 24, 112, 1.8); x += 30 + between(r, 14, 30); }
-        else if (k < 0.9) { const w = between(r, 80, 110); b += `<path d="M${n(x)} 120l6-12h${n(w - 12)}l6 12z" ${fill('--back2')}/>`;
-          for (let kx = x + 10; kx < x + w - 8; kx += 9) b += R(kx, 112, 6, 3, '--deep', 'opacity=".6"'); x += w + 18; }
-        else { b += `<path d="M${n(x)} 120c0-12 4-16 9-16s9 4 9 16z" ${fill('--deep')}/>` + S(`M${n(x + 9)} 104c0-10 12-8 14-20`, '--deep', 1.4); x += 46; }
-      }
-      return [h, b + base(120, h)]; },
     // cyber security: binary rain falling onto a firewall, padlocks along the top
     vault(r) { const h = 170; let b = '';
       for (let x = 8; x < W; x += 22) for (let y = 50; y < 96; y += 14) if (r() < 0.55)
@@ -99,7 +96,7 @@
       for (let x = 70; x < W; x += between(r, 170, 260)) {
         b += S(`M${n(x - 7)} 92v-6a7 7 0 0 1 14 0v6`, '--deep', 3) + R(x - 12, 92, 24, 19, '--deep', 'rx="3"') + C(x, 100, 2.6, '--band') + R(x - 1, 101, 2, 5, '--band'); }
       return [h, b + base(160, h)]; },
-    // 2012: layers of a neural network spanning the page, signals flowing forward
+    // deep learning: layers of a neural network spanning the page, signals flowing forward
     neurons(r) { const h = 170; let b = '', cols = [];
       for (let x = 20; x < W; x += between(r, 90, 140)) { const k = Math.floor(between(r, 3, 6)), ys = []; for (let i = 0; i < k; i++) ys.push(30 + (i + 0.5) * 110 / k + between(r, -6, 6)); cols.push([x, ys]); }
       cols.forEach(([x, ys], i) => { const nx = cols[i + 1]; if (nx) ys.forEach(y => nx[1].forEach(y2 => { const d = `M${n(x)} ${n(y)}L${n(nx[0])} ${n(y2)}`;
@@ -113,7 +110,7 @@
         const x1 = xs[a], x2 = xs[bb], top = 90 - Math.min(80, (x2 - x1) * 0.35);
         b += S(`M${n(x1)} 92Q${n((x1 + x2) / 2)} ${n(top)} ${n(x2)} 92`, '--deep', between(r, 0.8, 2.4), `opacity="${n(between(r, 0.25, 0.7))}"`); }
       return [h, b + base(140, h)]; },
-    // 1999: a graphics card seen edge-on: GPU die between HBM stacks, power stages, memory, fans, I/O bracket, gold fingers
+    // GPU kernels: a graphics card seen edge-on: GPU die between HBM stacks, power stages, memory, fans, I/O bracket, gold fingers
     board(r) { const h = 170, g = 132; let b = R(-60, g, W + 120, 16, '--deep', 'opacity=".85"'); let last = '';
       for (let x = 0; x < W + 20; x += 9) if (r() < 0.8) b += `<rect x="${x}" y="${g + 16}" width="6" height="8" style="fill:#C9A14A" opacity=".85"/>`;
       const mods = {
@@ -133,7 +130,7 @@
       };
       for (let x = -30; x < W + 40;) { let k; do k = pick(r, Object.keys(mods)); while (k === last); last = k; const [o, w] = mods[k](x); b += o; x += w + between(r, 10, 30); }
       return [h, b + base(g + 24, h)]; },
-    // 2006: a data-centre floor: compute racks, storage arrays, a tape library, a spine switch with fibre, cooling, batteries
+    // ML platforms: a data-centre floor: compute racks, storage arrays, a tape library, a spine switch with fibre, cooling, batteries
     datacenter(r) { const h = 200, g = 184, FIB = ['#39C5E0', '#F2C230', '#3CCB7F', '#7FA3FF']; let b = S(`M-40 16H${W + 40}`, '--back2', 6), last = '';
       for (let x = -40; x < W + 40; x += 22) b += R(x, g, 20, 16, '--back', 'opacity=".6"');
       const frame = (x, w, hh) => R(x, g - hh, w, hh, '--back2', 'rx="2"') + R(x + 3, g - hh + 3, w - 6, hh - 6, '--back', 'rx="1" opacity=".55"');
@@ -158,7 +155,7 @@
       };
       for (let x = -20; x < W + 40;) { let k; do k = pick(r, ['compute', 'compute', 'storage', 'storage', 'spine', 'spine', 'crac', 'ups', 'tape']); while (k === last); last = k; const [o, w] = mods[k](x); b += o; x += w + between(r, 4, 16); }
       return [h, b + base(g + 14, h)]; },
-    // 2020: an AI supercomputer: GPU node trays, an NVLink switch with its copper spine, liquid-cooling manifolds, InfiniBand, a coolant unit
+    // foundation models: an AI supercomputer: GPU node trays, an NVLink switch with its copper spine, liquid-cooling manifolds, InfiniBand, a coolant unit
     superpod(r) { const h = 180, g = 168; let b = '', last = '';
       for (let i = 0; i < 6; i++) { const y = 12 + i * 3; b += S(`M-40 ${y}C360 ${y + 30} 1080 ${y - 20} ${W + 40} ${y + 8}`, '--deep', 1.4, 'opacity=".45"'); }
       const frame = (x, w, hh) => R(x, g - hh, w, hh, '--back', 'rx="2"');
@@ -184,7 +181,7 @@
       };
       for (let x = -20; x < W + 40;) { let k; do k = pick(r, Object.keys(mods)); while (k === last); last = k; const [o, w] = mods[k](x); b += o; x += w + between(r, 4, 12); }
       return [h, b + base(g, h)]; },
-    // 2022: a conversation skyline: chat bubbles, a model typing, sparkles
+    // LLMs & agents: a conversation skyline: chat bubbles, a model typing, sparkles
     chat(r) { const h = 170, g = 150; let b = '';
       for (let x = -20, i = 0; x < W + 40; i++) { const w = between(r, 90, 210), hh = between(r, 34, 64), y = between(r, 40, g - hh - 14), left = i % 2 === 0;
         const tail = left ? `M${n(x + 18)} ${n(y + hh)}l-8 14 22-14z` : `M${n(x + w - 18)} ${n(y + hh)}l8 14-22-14z`;
@@ -194,7 +191,7 @@
         if (r() < 0.35) { const sx = x + w - 6, sy = y - 4; b += `<path d="M${n(sx)} ${n(sy - 9)}l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" ${fill('--glow')}/>`; }
         x += w + between(r, 16, 40); }
       return [h, b + base(g, h)]; },
-    // quantum: superposed waves and a probability-density packet
+    // quantum AI: superposed waves and a probability-density packet
     wave(r) { const h = 150; let b = '';
       for (let k = 0; k < 5; k++) { const A = between(r, 8, 22), L = between(r, 120, 260), ph = between(r, 0, 6), y0 = 70 + k * 10; let d = '';
         for (let x = -40; x <= W + 40; x += 8) d += (d ? 'L' : 'M') + n(x) + ' ' + n(y0 + A * Math.sin(x / L * 6.283 + ph));
@@ -214,44 +211,48 @@
   /* ── interludes (drawn across the whole band) ── */
   const T = (x, y, txt, size, v, extra = '') => `<text x="${n(x)}" y="${n(y)}" style="font:600 ${size}px var(--font-mono);fill:var(${v})" ${extra}>${txt}</text>`;
   const OVER = {
-    // the internet revolution: a wired globe, browsers, email and search around it, undersea fibre below
-    internet(r) { const h = 400, cx = 720, cy = 175, G = 140; let b = '';
-      b += C(cx, cy, G + 30, '--glow', 'opacity=".08"') + C(cx, cy, G, '--band', 'opacity=".7"') + S(`M${cx - G} ${cy}a${G} ${G} 0 1 0 ${2 * G} 0a${G} ${G} 0 1 0 ${-2 * G} 0`, '--deep', 2);
-      for (const lat of [-60, -30, 0, 30, 60]) { const a = lat * Math.PI / 180; b += `<ellipse cx="${cx}" cy="${n(cy - G * Math.sin(a))}" rx="${n(G * Math.cos(a))}" ry="${n(G * Math.cos(a) * 0.16)}" style="fill:none;stroke:var(--back2)" stroke-width="1.2"/>`; }
-      for (const lon of [20, 50, 75]) b += `<ellipse cx="${cx}" cy="${cy}" rx="${n(G * Math.sin(lon * Math.PI / 180))}" ry="${G}" style="fill:none;stroke:var(--back2)" stroke-width="1.2"/>`;
-      const city = []; for (let i = 0; i < 16; i++) { const la = between(r, -1.0, 1.1), lo = between(r, -1.35, 1.35); city.push([cx + G * Math.cos(la) * Math.sin(lo), cy - G * Math.sin(la)]); }
-      for (let i = 0; i < 22; i++) { const [x1, y1] = pick(r, city), [x2, y2] = pick(r, city); if (x1 === x2) continue;
-        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = mx - cx, dy = my - cy, L = Math.hypot(dx, dy) || 1, lift = 30 + Math.hypot(x2 - x1, y2 - y1) * 0.25;
-        const d = `M${n(x1)} ${n(y1)}Q${n(mx + dx / L * lift)} ${n(my + dy / L * lift)} ${n(x2)} ${n(y2)}`; b += S(d, '--deep', 1.2, 'opacity=".5"') + SIG(d, 2.2, '8 220', r); }
-      city.forEach(([x, y]) => b += C(x, y, 3.5, '--deep') + C(x, y, 8, '--glow', 'opacity=".25"'));
-      const panel = (x, y, w, hh, kind) => { let o = R(x, y, w, hh, '--band', 'rx="6" opacity=".92"') + `<rect x="${n(x)}" y="${n(y)}" width="${w}" height="${hh}" rx="6" style="fill:none;stroke:var(--deep)" stroke-width="1.6"/>`;
-        if (kind === 'browser') { o += S(`M${x} ${y + 16}h${w}`, '--deep', 1.4) + [8, 16, 24].map(k => C(x + k, y + 8, 2.2, '--deep')).join('') + R(x + 34, y + 4, w - 42, 8, '--back', 'rx="4"') + T(x + 38, y + 11, 'http://', 7, '--deep');
-          o += R(x + 10, y + 26, w * 0.35, hh - 36, '--back2', 'rx="2"'); for (let k = 0; k < 4; k++) o += R(x + w * 0.42 + 6, y + 28 + k * 11, w * between(r, 0.25, 0.48), 4, '--back2', 'rx="2"'); }
-        if (kind === 'email') o += S(`M${x} ${y}l${w / 2} ${hh * 0.6} ${w / 2} ${-hh * 0.6}`, '--deep', 1.6) + T(x + w / 2 - 6, y + hh - 10, '@', 14, '--deep');
-        if (kind === 'search') o += C(x + 18, y + hh / 2, 7, '--band', 'style="fill:none;stroke:var(--deep)" stroke-width="2"') + S(`M${x + 23} ${y + hh / 2 + 5}l6 6`, '--deep', 2.4) + R(x + 38, y + hh / 2 - 3, w - 52, 6, '--back2', 'rx="3"');
-        if (kind === 'chat') for (let k = 0; k < 3; k++) o += R(x + 10 + (k % 2) * 30, y + 10 + k * 14, w - 50, 9, k % 2 ? '--back2' : '--back', 'rx="4.5"');
-        return o; };
-      [[150, 50, 190, 120, 'browser', 340], [1100, 40, 190, 120, 'browser', 1100], [300, 230, 120, 70, 'email', 420], [1010, 230, 190, 40, 'search', 1010], [70, 210, 140, 60, 'chat', 210], [1240, 200, 140, 60, 'chat', 1240]]
-        .forEach(([x, y, w, hh, k, ax]) => { b += S(`M${ax} ${y + hh / 2}L${cx + (ax < cx ? -G : G) * 0.9} ${cy + between(r, -40, 40)}`, '--deep', 1, 'stroke-dasharray="3 5" opacity=".6"') + panel(x, y, w, hh, k); });
-      for (let k = 0; k < 4; k++) { let d = `M-40 ${348 + k * 9}`; for (let x = 0; x <= W + 40; x += 120) d += `Q${x - 60} ${n(340 + k * 9 + between(r, -10, 10))} ${x} ${348 + k * 9}`;
-        b += S(d, '--back2', 1.6) + SIG(d, 2.2, '18 260', r); }
-      return [h, b, 'top:70px']; },
-    // 1958: an integrated circuit cut open: a DIP package, its die, bond wires out to the lead frame
-    ic(r) { const h = 300, x0 = 470, y0 = 70, w = 500, hh = 170; let b = '';
-      for (let i = 0; i < 4; i++) b += trace(r, 40 + i * 70, '--back', 2);
-      b += R(x0 - 30, y0 - 30, w + 60, hh + 60, '--band', 'opacity=".9" rx="6"');
-      const gold = 'style="fill:#C9A14A"', pitch = w / 14;
-      for (let k = 0; k < 14; k++) { const px = x0 + pitch * (k + 0.5) - 6; b += `<rect x="${n(px)}" y="${y0 - 22}" width="12" height="24" rx="2" ${gold}/><rect x="${n(px)}" y="${y0 + hh - 2}" width="12" height="24" rx="2" ${gold}/>`; }
-      b += R(x0, y0, w, hh, '--deep', 'rx="6"') + `<path d="M${x0} ${y0 + hh / 2 - 14}a14 14 0 0 1 0 28z" ${fill('--band')}/>` + C(x0 + 24, y0 + 22, 5, '--back2');
-      const cx = x0 + w / 2, cy = y0 + hh / 2, dw = 150, dh = 96;
-      b += R(cx - dw / 2 - 26, cy - dh / 2 - 22, dw + 52, dh + 44, '--back', 'rx="4" opacity=".55"');
-      for (let k = 0; k < 14; k++) { const fx = x0 + pitch * (k + 0.5), top = k % 2 === 0;
-        const px = cx - dw / 2 + 10 + (k / 13) * (dw - 20), py = top ? cy - dh / 2 + 6 : cy + dh / 2 - 6, fy = top ? y0 + 6 : y0 + hh - 6;
-        b += `<path d="M${n(px)} ${n(py)}Q${n((px + fx) / 2)} ${n(top ? py - 30 : py + 30)} ${n(fx)} ${n(fy)}" style="fill:none;stroke:#C9A14A" stroke-width="1.4"/>`; }
-      b += R(cx - dw / 2, cy - dh / 2, dw, dh, '--back2', 'rx="2"');
-      for (let gx = 0; gx < 9; gx++) for (let gy = 0; gy < 5; gy++) if (r() < 0.8) b += R(cx - dw / 2 + 8 + gx * 15.2, cy - dh / 2 + 8 + gy * 16, 12, 12, gx % 3 ? '--back' : '--deep', `rx="1" opacity="${n(between(r, 0.5, 1))}"`);
-      for (let k = 0; k < 6; k++) b += led(r, cx - dw / 2 + 14 + k * 24, cy + dh / 2 - 8, 2);
-      b += T(x0 + 44, y0 + hh - 16, 'IC · 14-PIN DIP', 11, '--band', 'opacity=".8"');
+    // hero: a faint constellation of neurons, each wired to its nearest neighbours, signals drifting through
+    constellation(r) { const h = 760; let b = '', p = [];
+      for (let i = 0; i < 70; i++) { const side = i % 3; p.push([side === 0 ? between(r, 10, 320) : side === 1 ? between(r, 1120, 1430) : between(r, 10, 1430), between(r, 20, h - 20)]); }
+      p.forEach(([x, y], i) => { p.map((q, j) => [Math.hypot(q[0] - x, q[1] - y), j]).sort((a, c) => a[0] - c[0]).slice(1, 3).forEach(([dd, j]) => { if (j < i || dd > 220) return;
+        const d = `M${n(x)} ${n(y)}L${n(p[j][0])} ${n(p[j][1])}`; b += S(d, '--back2', 1, 'opacity=".55"'); if (r() < 0.2) b += SIG(d, 2, '6 200', r, 0.7); }); });
+      p.forEach(([x, y]) => b += C(x, y, between(r, 2.5, 5), '--deep', 'opacity=".5"'));
+      return [h, b, 'top:0']; },
+    // ANN: a multilayer perceptron (signals forward, gradients back), and one neuron zoomed in: y = f(Σ wᵢxᵢ + b)
+    ann(r) { const h = 340; let b = '', L = [[200, 4], [370, 6], [540, 6], [710, 3]], cols = [];
+      L.forEach(([x, k]) => { const ys = []; for (let i = 0; i < k; i++) ys.push(170 - (k - 1) * 22 + i * 44); cols.push([x, ys]); });
+      cols.forEach(([x, ys], i) => { const nx = cols[i + 1]; if (!nx) return; ys.forEach(y => nx[1].forEach(y2 => { const fwd = `M${x} ${n(y)}L${nx[0]} ${n(y2)}`;
+        b += S(fwd, r() < 0.5 ? '--back2' : '--deep', n(between(r, 0.6, 2.6)), `opacity="${n(between(r, 0.25, 0.7))}"`);
+        if (r() < 0.12) b += SIG(fwd, 2.4, '8 200', r);
+        if (r() < 0.07) b += `<path d="M${nx[0]} ${n(y2)}L${x} ${n(y)}" class="sig" style="fill:none;stroke:#F2C230;--d:${n(between(r, 0, 4))}s" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 210" opacity=".9"/>`; })); });
+      cols.forEach(([x, ys], i) => ys.forEach(y => b += C(x, y, 11, i === 0 || i === 3 ? '--deep' : '--back2') + C(x, y, 4, '--band')));
+      [['input', 200], ['hidden', 370], ['hidden', 540], ['output', 710]].forEach(([t, x]) => b += T(x - t.length * 3.4, 318, t, 11, '--deep', 'opacity=".75"'));
+      b += T(260, 30, 'forward →', 11, '--deep', 'opacity=".7"') + T(560, 30, '← backprop', 11, '--deep', 'opacity=".7"');
+      b += S('M800 170H880', '--back2', 1.4, 'stroke-dasharray="3 5"') + `<circle cx="760" cy="170" r="70" style="fill:none;stroke:var(--back2)" stroke-width="1.2" stroke-dasharray="3 5"/>`;
+      const nx = 1120, ny = 170; [[960, 90, 'x₁', 'w₁'], [960, 170, 'x₂', 'w₂'], [960, 250, 'x₃', 'w₃']].forEach(([x, y, xl, wl]) => {
+        const d = `M${x + 14} ${y}L${nx - 50} ${ny + (y - ny) * 0.3}`; b += C(x, y, 14, '--back2') + T(x - 8, y + 4, xl, 12, '--deep') + S(d, '--deep', 2) + SIG(d, 3, '8 120', r) + T((x + nx) / 2 - 20, (y + ny) / 2 - 6, wl, 11, '--deep', 'opacity=".8"'); });
+      b += C(nx, ny, 50, '--deep') + C(nx, ny, 50, '--glow', 'opacity=".12"') + T(nx - 14, ny + 12, 'Σ', 34, '--band');
+      b += S(`M${nx + 50} ${ny}H1230`, '--deep', 2.4) + R(1230, ny - 36, 86, 72, '--band', 'rx="8"') + `<rect x="1230" y="${ny - 36}" width="86" height="72" rx="8" style="fill:none;stroke:var(--deep)" stroke-width="2"/>`;
+      b += S(`M1240 ${ny + 20}H1273L1306 ${ny - 24}`, '--deep', 3) + T(1262, ny + 32, 'f', 11, '--deep');
+      b += S(`M1316 ${ny}H1390M1382 ${ny - 7}l8 7-8 7`, '--deep', 2.4) + T(1396, ny + 5, 'y', 14, '--deep');
+      b += T(1010, 312, 'y = f(Σ wᵢxᵢ + b)', 16, '--deep');
+      return [h, b, 'top:76px']; },
+    // RNN / LSTM: the folded cell with its loop = the same cell unrolled through time, a cell-state conveyor along the top, gates inside
+    rnn(r) { const h = 340; let b = '';
+      b += R(80, 130, 100, 70, '--deep', 'rx="10"') + T(112, 172, 'RNN', 14, '--band') + S('M180 150h22a18 18 0 0 0 0-36H100a18 18 0 0 0-18 18v6', '--deep', 2.4) + S('M76 132l6 8 6-8', '--deep', 2.4);
+      b += S('M130 250V200M124 208l6-8 6 8', '--deep', 2.2) + S('M130 130V86M124 94l6-8 6 8', '--deep', 2.2) + T(122, 270, 'xₜ', 13, '--deep') + T(122, 78, 'hₜ', 13, '--deep');
+      b += T(222, 176, '=', 30, '--deep', 'opacity=".8"');
+      const words = ['GPUs', 'talk', 'over', 'RDMA', 'at', 'scale'], x0 = 290, step = 186, cw = 140;
+      const cs = `M${x0 - 20} 136H${x0 + step * words.length - 30}`; b += S(cs, '--back2', 3) + SIG(cs, 3.4, '20 160', r) + T(x0 - 18, 124, 'cell state c', 10, '--deep', 'opacity=".7"');
+      words.forEach((w, i) => { const x = x0 + i * step;
+        b += R(x, 112, cw, 100, '--band', 'rx="10" opacity=".9"') + `<rect x="${x}" y="112" width="${cw}" height="100" rx="10" style="fill:none;stroke:var(--deep)" stroke-width="2.2"/>`;
+        [['σ', 0], ['σ', 1], ['tanh', 2], ['σ', 3]].forEach(([g, k]) => { const gx = x + 10 + k * 32; b += R(gx, 176, 26, 22, '--deep', 'rx="4"') + T(gx + (g === 'σ' ? 9 : 2), 191, g, g === 'σ' ? 12 : 9, '--band'); });
+        b += C(x + 40, 136, 9, '--band') + `<circle cx="${x + 40}" cy="136" r="9" style="fill:none;stroke:var(--deep)" stroke-width="2"/>` + T(x + 35, 141, '×', 13, '--deep');
+        b += C(x + 92, 136, 9, '--band') + `<circle cx="${x + 92}" cy="136" r="9" style="fill:none;stroke:var(--deep)" stroke-width="2"/>` + T(x + 87, 141, '+', 13, '--deep');
+        b += S(`M${x + 23} 176V145M${x + 55} 176V160H${x + 92}V145M${x + 87} 176V160`, '--deep', 1.4, 'opacity=".7"');
+        if (i < words.length - 1) { const d = `M${x + cw} 196H${x + step}`; b += S(d, '--deep', 2.2) + SIG(d, 3, '8 60', r) + S(`M${x + step - 8} 190l8 6-8 6`, '--deep', 2.2); }
+        b += S(`M${x + cw / 2} 270V214M${x + cw / 2 - 6} 222l6-8 6 8`, '--deep', 2) + R(x + cw / 2 - 34, 270, 68, 26, '--back2', 'rx="13"') + T(x + cw / 2 - w.length * 3.6, 288, w, 12, '--deep');
+        b += S(`M${x + cw - 20} 112V72M${x + cw - 26} 80l6-8 6 8`, '--deep', 2) + C(x + cw - 20, 60, 12, '--back2') + T(x + cw - 29, 64, 'h' + '₁₂₃₄₅₆'[i], 11, '--deep'); });
       return [h, b, 'top:80px']; },
     // 2012: the classic convolutional net picture: an image, shrinking stacks of feature maps, dense layers, a class
     deep(r) { const h = 300; let b = '';
@@ -267,7 +268,7 @@
       b += SIG('M250 150H330M480 150H515M640 150H700M800 150H880M985 150H1030M1120 150H1170', 2.2, '14 60', r);
       return [h, b, 'top:96px']; },
     // quantum: a dilution refrigerator (the "chandelier") with its qubit chip, Bloch spheres either side
-    quantum(r) { const h = 400, cx = 720; let b = C(cx, 300, 120, '--glow', 'opacity=".1"');
+    quantum(r) { const h = 560, cx = 720; let b = C(cx, 300, 120, '--glow', 'opacity=".1"');
       const gold = 'style="fill:#C9A14A"', plates = [[40, 300], [100, 240], [160, 180], [220, 128], [276, 80]];
       for (let k = 0; k < plates.length - 1; k++) { const [y, w] = plates[k], [y2, w2] = plates[k + 1];
         for (const s of [-1, 1]) b += `<path d="M${n(cx + s * (w2 / 2 - 8))} ${y + 8}V${y2}" style="stroke:#B08A3A" stroke-width="5"/>`;
@@ -284,49 +285,63 @@
       for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const x = 60 + i * 34, y = 300 + j * 30;
         if (i < 4) b += S(`M${x} ${y}h34`, '--back2', 1.4); if (j < 2) b += S(`M${x} ${y}v30`, '--back2', 1.4); b += S(`M${x - 7} ${y}h14M${x} ${y - 7}v14`, '--deep', 3.4); }
       for (let i = 0; i < 4; i++) { let d = ''; for (let x = 1230; x <= 1420; x += 4) d += (d ? 'L' : 'M') + x + ' ' + n(320 + i * 14 + 10 * Math.sin((x + i * 30) / 14) * Math.exp(-(((x - 1325) / 70) ** 2))); b += S(d, i % 2 ? '--back2' : '--deep', 1.6); }
+      // quantum AI: a variational circuit (the "quantum neural network"): encode, rotate by trainable θ, entangle, measure, feed back to a classical optimiser
+      { const y0 = 430, dy = 26, xs = 200, xe = 1240; b += T(560, y0 - 22, 'variational quantum circuit · trainable θ · classical optimiser in the loop', 11, '--deep', 'opacity=".8"');
+        for (let q = 0; q < 4; q++) { const y = y0 + q * dy; b += S(`M${xs} ${y}H${xe}`, '--back2', 1.6) + T(xs - 32, y + 4, '|0⟩', 11, '--deep'); }
+        const gate = (x, y, t) => R(x - 15, y - 10, 30, 20, '--deep', 'rx="3"') + T(x - t.length * 3.3, y + 4, t, 10, '--band');
+        for (let q = 0; q < 4; q++) b += gate(250, y0 + q * dy, 'H') + gate(340, y0 + q * dy, 'Rʏ') + gate(720, y0 + q * dy, 'Rᴢ') + gate(1060, y0 + q * dy, 'Rʏ');
+        [[440, 0, 1], [500, 1, 2], [560, 2, 3], [820, 0, 2], [880, 1, 3], [960, 3, 0]].forEach(([x, c, t]) => { const yc = y0 + c * dy, yt = y0 + t * dy;
+          b += S(`M${x} ${yc}V${yt}`, '--deep', 2) + C(x, yc, 4.5, '--deep') + `<circle cx="${x}" cy="${yt}" r="8" style="fill:var(--band);stroke:var(--deep)" stroke-width="2"/>` + S(`M${x - 8} ${yt}h16M${x} ${yt - 8}v16`, '--deep', 1.6); });
+        for (let q = 0; q < 4; q++) { const y = y0 + q * dy; b += R(1150, y - 10, 34, 20, '--deep', 'rx="3"') + S(`M1157 ${y + 6}a10 10 0 0 1 20 0M1167 ${y + 6}l7-10`, '--band', 1.6); }
+        const fb = `M${xe} ${y0 + 1.5 * dy}H1300V${y0 + 3 * dy + 30}H340V${y0 + 3 * dy + 10}`; b += S(fb, '--deep', 1.4, 'stroke-dasharray="4 5" opacity=".7"') + SIG(fb, 2.4, '10 300', r) + T(700, y0 + 3 * dy + 26, '∂⟨H⟩/∂θ → update θ', 11, '--deep', 'opacity=".8"'); }
       return [h, b, 'top:60px']; },
   };
 
-  /* ── eras: icons that float in the band, emoji, skyline and the dial label ── */
+  /* ── bands: the concept each section stands for, its skyline, interlude, floating icons, emoji and logos ── */
   // icons: names in assets/tech/; 'logo:<id>' = a Simple Icons mark from assets/icons/tech-logos.svg, in its brand colour
+  // code + label feed the stack dial (bottom left). No years: AlexNet's 2012 lives only in its interlude caption.
   const ERA = {
-    origin:      { year: null, label: 'The transistor', icon: 'transistor',
-      icons: ['transistor', 'vacuum-tube', 'ai-chip', 'transistor-symbol', 'qubit', 'oscilloscope', 'rocket', 'dna', 'atom', 'robot', 'resistor', 'telescope'], emoji: ['💡', '🤖', '🚀', '⚛️', '🧠', '🔭'] },
-    transistor:  { year: 1947, label: 'The transistor', icon: 'transistor', edge: 'dip',
-      icons: ['transistor', 'gate-and', 'vacuum-tube', 'gate-or', 'transistor-symbol', 'logo:arduino', 'resistor', 'gate-not', 'oscilloscope', 'capacitor', 'ic-dip', 'diode'], emoji: ['📻', '🔬', '🧮', '💡', '🔭'] },
-    ic:          { year: 1958, label: 'Integrated circuit', icon: 'ic-dip', edge: 'pins', over: 'ic',
-      icons: ['ic-dip', 'logo:raspberrypi', 'wafer', 'satellite'], emoji: ['🛰️', '🌕'] },
-    cpu:         { year: 1971, label: 'Microprocessor', icon: 'cpu', edge: 'silicon',
-      icons: ['cpu', 'logo:intel', 'ram', 'logo:arm', 'floppy', 'logo:amd', 'punch-card', 'logo:riscv', 'hdd', 'logo:c', 'terminal', 'logo:linux', 'wafer', 'logo:gnu'], emoji: ['💾', '🧮', '⌨️', '🕹️'] },
-    crypto:      { year: 1976, label: 'Public-key crypto', icon: 'shield', edge: 'vault',
-      icons: ['shield', 'logo:letsencrypt', 'key', 'logo:wireguard', 'fingerprint', 'logo:signal', 'firewall', 'logo:wireshark', 'bug', 'logo:kalilinux', 'hash', 'lock-chip', 'blockchain', 'coin'], emoji: ['🔐', '🛡️', '🔑', '🕵️', '🐛'] },
-    web:         { year: 1991, label: 'World Wide Web', icon: 'browser', edge: 'desks',
-      icons: ['browser', 'logo:html5', 'email', 'logo:javascript', 'search', 'logo:firefoxbrowser', 'crt', 'logo:wikipedia', 'wifi', 'logo:webassembly', 'chat', 'logo:stackoverflow'], emoji: ['🌐', '💻', '✉️', '🔎', '📱', '💬'] },
-    internet:    { year: null, label: 'The internet revolution', icon: 'globe', edge: 'mesh', over: 'internet', icons: [], emoji: [] },
-    gpu:         { year: 1999, label: 'The GPU', icon: 'gpu', edge: 'board',
-      icons: ['gpu', 'logo:nvidia', 'fan', 'logo:amd', 'vr', 'logo:opencv', 'ram', 'logo:python', 'drone', 'ai-chip'], emoji: ['🎮', '⚡', '🥽', '🔥', '🖼️'] },
-    cloud:       { year: 2006, label: 'The cloud', icon: 'cloud', edge: 'datacenter',
-      icons: ['cloud', 'logo:linux', 'database', 'logo:kubernetes', 'container', 'logo:docker', 'router', 'logo:ubuntu', 'ssd', 'logo:postgresql', 'terminal', 'logo:redis',
-              'fiber', 'logo:apachekafka', 'droplet', 'logo:ceph', 'solar', 'logo:nginx', 'switch', 'logo:terraform', 'server-rack', 'logo:prometheus'], emoji: ['☁️', '🗄️', '🌐', '🐧', '📦'] },
-    deep:        { year: 2012, label: 'Deep learning on GPUs', icon: 'neural-net', edge: 'neurons', over: 'deep', icons: [], emoji: [] },
-    transformer: { year: 2017, label: 'The Transformer', icon: 'attention', edge: 'tokens',
-      icons: ['attention', 'logo:pytorch', 'neural-net', 'logo:tensorflow', 'robot', 'logo:huggingface', 'dna', 'logo:jupyter', 'sparkle', 'logo:keras', 'robot-arm', 'logo:numpy'], emoji: ['🧠', '🤖', '🧬', '📊', '♟️'] },
-    cluster:     { year: 2020, label: 'Foundation models', icon: 'server-rack', edge: 'superpod',
-      icons: ['gpu', 'logo:nvidia', 'droplet', 'logo:ray', 'fiber', 'logo:pytorch', 'switch', 'logo:kubernetes', 'ai-chip', 'logo:opentelemetry', 'fan', 'logo:cplusplus'], emoji: ['🧠', '⚡', '🛰️', '💧'] },
-    llm:         { year: 2022, label: 'ChatGPT, Claude & LLMs', icon: 'chat', edge: 'chat',
-      icons: ['chat', 'logo:claude', 'sparkle', 'logo:anthropic', 'attention', 'logo:googlegemini', 'robot', 'logo:mistralai', 'shield', 'logo:meta', 'bci', 'logo:ollama', 'logo:huggingface', 'logo:langchain'], emoji: ['💬', '✨', '🤖', '🧠', '📚'] },
-    quantum:     { year: 'Now', label: 'Quantum computing', icon: 'qubit', edge: 'wave', over: 'quantum', icons: [], emoji: [] },
-    next:        { year: 'Next', label: 'The future', icon: 'rocket', edge: 'horizon',
-      icons: ['rocket', 'planet', 'logo:qiskit', 'fusion', 'bci', 'logo:rust', 'robot-arm', 'solar', 'photonic', 'dna', 'telescope', 'drone'], emoji: ['🚀', '🪐', '🧬', '🔭', '🦾', '🌌'] },
+    origin:      { code: null, label: 'AI/ML infrastructure', icon: 'neural-net', over: 'constellation',
+      icons: ['neural-net', 'logo:nvidia', 'gpu', 'logo:google', 'tensor', 'logo:meta', 'attention', 'logo:anthropic', 'ai-chip', 'logo:apple', 'qubit', 'logo:samsung', 'cnn', 'rnn'], emoji: ['🧠', '🤖', '⚡', '⚛️'] },
+    train:       { code: 'DDP', label: 'Distributed training', icon: 'allreduce', edge: 'ring',
+      icons: ['allreduce', 'logo:pytorch', 'gpu', 'logo:nvidia', 'gradient', 'logo:ray', 'tensor', 'logo:lightning', 'nic', 'logo:deepmind', 'database', 'logo:weightsandbiases', 'fiber', 'logo:meta'], emoji: ['⚡', '🔁', '📉', '🧠'] },
+    ann:         { code: 'ANN', label: 'Artificial neural networks', icon: 'ann', edge: 'activations', over: 'ann',
+      icons: ['ann', 'logo:scikitlearn', 'gradient', 'logo:numpy'], emoji: ['🧠'] },
+    silicon:     { code: 'L1→L5', label: 'AI accelerators', icon: 'ai-chip', edge: 'silicon',
+      icons: ['ai-chip', 'logo:nvidia', 'wafer', 'logo:amd', 'gpu', 'logo:intel', 'ram', 'logo:arm', 'cpu', 'logo:qualcomm', 'tensor', 'logo:google', 'nic', 'logo:apple', 'logo:samsung', 'logo:riscv', 'logo:huawei'], emoji: ['⚡', '🔬'] },
+    trust:       { code: 'ZT', label: 'Zero-trust AI infra', icon: 'shield', edge: 'vault',
+      icons: ['shield', 'logo:letsencrypt', 'key', 'logo:wireguard', 'fingerprint', 'logo:signal', 'firewall', 'logo:cloudflare', 'lock-chip', 'logo:cisco', 'bug', 'logo:wireshark', 'hash', 'logo:kalilinux', 'blockchain', 'coin'], emoji: ['🔐', '🛡️', '🔑', '🕵️'] },
+    fabric:      { code: 'RDMA', label: 'GPU fabrics', icon: 'nic', edge: 'fabric',
+      icons: ['nic', 'logo:nvidia', 'switch', 'logo:cisco', 'fiber', 'logo:linux', 'router', 'logo:cilium', 'network', 'logo:envoyproxy', 'ethernet', 'logo:dell', 'allreduce', 'logo:supermicro'], emoji: ['🔌', '📡', '⚡'] },
+    rnn:         { code: 'RNN', label: 'Recurrent nets · LSTM', icon: 'rnn', edge: 'series', over: 'rnn',
+      icons: ['rnn', 'logo:tensorflow', 'embedding', 'logo:keras'], emoji: ['🔁'] },
+    kernel:      { code: 'CUDA', label: 'GPU kernels', icon: 'gpu', edge: 'board',
+      icons: ['gpu', 'logo:nvidia', 'kv-cache', 'logo:python', 'ram', 'logo:cplusplus', 'fan', 'logo:amd', 'tensor', 'logo:onnx', 'ai-chip', 'logo:vllm'], emoji: ['⚡', '🔥', '🧮'] },
+    platform:    { code: 'K8s', label: 'ML platforms', icon: 'cloud', edge: 'datacenter',
+      icons: ['cloud', 'logo:kubernetes', 'container', 'logo:docker', 'database', 'logo:googlecloud', 'server-rack', 'logo:alibabacloud', 'ssd', 'logo:terraform', 'switch', 'logo:prometheus',
+              'droplet', 'logo:grafana', 'router', 'logo:apacheairflow', 'fiber', 'logo:mlflow', 'terminal', 'logo:databricks', 'solar', 'logo:ray'], emoji: ['☁️', '📦', '🗄️', '🐧'] },
+    deep:        { code: 'CNN', label: 'AlexNet · deep learning on GPUs', icon: 'cnn', edge: 'neurons', over: 'deep', icons: [], emoji: [] },
+    transformer: { code: 'Attn', label: 'Transformers', icon: 'attention', edge: 'tokens',
+      icons: ['attention', 'logo:pytorch', 'embedding', 'logo:huggingface', 'neural-net', 'logo:tensorflow', 'tensor', 'logo:jupyter', 'sparkle', 'logo:googlecolab', 'kv-cache', 'logo:kaggle', 'robot', 'logo:gradio'], emoji: ['🧠', '🤖', '📊'] },
+    cluster:     { code: 'Scale', label: 'Foundation models', icon: 'server-rack', edge: 'superpod',
+      icons: ['gpu', 'logo:nvidia', 'droplet', 'logo:ray', 'fiber', 'logo:pytorch', 'switch', 'logo:kubernetes', 'ai-chip', 'logo:opentelemetry', 'fan', 'logo:supermicro', 'allreduce', 'logo:meta'], emoji: ['🧠', '⚡', '💧'] },
+    llm:         { code: 'LLM', label: 'LLMs, RAG & agents', icon: 'chat', edge: 'chat',
+      icons: ['chat', 'logo:claude', 'sparkle', 'logo:anthropic', 'attention', 'logo:googlegemini', 'robot', 'logo:mistralai', 'embedding', 'logo:meta', 'kv-cache', 'logo:ollama', 'logo:huggingface', 'logo:langchain', 'logo:perplexity', 'logo:vllm', 'logo:deepmind'], emoji: ['💬', '✨', '🤖', '📚'] },
+    quantum:     { code: 'QML', label: 'Quantum AI', icon: 'quantum-circuit', edge: 'wave', over: 'quantum',
+      icons: ['quantum-circuit', 'logo:qiskit', 'qubit', 'logo:google'], emoji: ['⚛️'] },
+    next:        { code: 'Next', label: 'What comes next', icon: 'photonic', edge: 'horizon',
+      icons: ['photonic', 'logo:nvidia', 'quantum-chip', 'logo:qiskit', 'fusion', 'logo:google', 'bci', 'logo:rust', 'robot-arm', 'logo:tesla', 'solar', 'cryostat', 'rocket', 'drone'], emoji: ['🚀', '🔭', '🦾', '🌌'] },
   };
-  const LOGO = { amd: '#ED1C24', android: '#3DDC84', anthropic: null, apachekafka: null, arduino: '#00878F', arm: '#0091BD', c: '#A8B9CC', ceph: '#EF5C55', claude: '#D97757',
-    cplusplus: '#00599C', docker: '#2496ED', firefoxbrowser: '#FF7139', gnu: '#A42E2B', googlegemini: '#8E75B2', html5: '#E34F26', huggingface: '#FFD21E', intel: '#0071C5',
-    javascript: '#F7DF1E', jupyter: '#F37626', kalilinux: '#557C94', keras: '#D00000', kubernetes: '#326CE5', langchain: '#7FC8FF', letsencrypt: '#2C6CB0', linux: '#FCC624',
-    meta: '#0467DF', mistralai: '#FA520F', nginx: '#009639', numpy: '#4DABCF', nvidia: '#76B900', ollama: null, opencv: '#5C3EE8', opentelemetry: null, postgresql: '#4169E1',
-    prometheus: '#E6522C', python: '#3776AB', pytorch: '#EE4C2C', qiskit: '#6929C4', raspberrypi: '#A22846', ray: '#028CF0', redis: '#FF4438', riscv: '#3A4FB0', rust: null,
-    signal: '#3B45FD', stackoverflow: '#F58025', tensorflow: '#FF6F00', terraform: '#844FBA', ubuntu: '#E95420', webassembly: '#654FF0', wikipedia: null, wireguard: '#88171A', wireshark: '#1679A7' };
+  const LOGO = { alibabacloud: '#FF6A00', amd: '#ED1C24', anthropic: null, apacheairflow: '#017CEE', apple: null, arm: '#0091BD', cilium: '#F8C517', cisco: '#1BA0D7', claude: '#D97757',
+    cloudflare: '#F38020', cplusplus: '#00599C', databricks: '#FF3621', deepmind: '#4285F4', dell: '#007DB8', docker: '#2496ED', envoyproxy: '#AC6199', google: '#4285F4',
+    googlecloud: '#4285F4', googlecolab: '#F9AB00', googlegemini: '#8E75B2', gradio: '#F97316', grafana: '#F46800', huawei: '#FF0000', huggingface: '#FFD21E', intel: '#0071C5',
+    jupyter: '#F37626', kaggle: '#20BEFF', kalilinux: '#557C94', keras: '#D00000', kubernetes: '#326CE5', langchain: '#7FC8FF', letsencrypt: '#2C6CB0', lightning: '#792EE5',
+    linux: '#FCC624', meta: '#0467DF', mistralai: '#FA520F', mlflow: '#0194E2', numpy: '#4DABCF', nvidia: '#76B900', ollama: null, onnx: '#005CED', opentelemetry: null,
+    perplexity: '#1FB8CD', prometheus: '#E6522C', python: '#3776AB', pytorch: '#EE4C2C', qiskit: '#6929C4', qualcomm: '#3253DC', ray: '#028CF0', riscv: '#3A4FB0', rust: null,
+    samsung: '#1428A0', scikitlearn: '#F7931E', signal: '#3B45FD', supermicro: null, tensorflow: '#FF6F00', terraform: '#844FBA', tesla: '#CC0000', vllm: '#30A2FF',
+    weightsandbiases: '#FFBE00', wireguard: '#88171A', wireshark: '#1679A7' };
   const SPIN = new Set(['atom', 'gear', 'qubit', 'planet']);
-  const PULSE = new Set(['ai-chip', 'quantum-chip', 'cryostat', 'wifi', 'sparkle', 'chat', 'shield']);
+  const PULSE = new Set(['ai-chip', 'quantum-chip', 'cryostat', 'sparkle', 'chat', 'shield', 'allreduce', 'neural-net']);
   const url = f => `url("${new URL(A + f + '.svg', document.baseURI).href}")`;
 
   const float = (scene, era, r) => {
@@ -359,25 +374,20 @@
     sec.prepend(scene);
   });
 
-  /* ── the time machine: a fixed dial that rolls to the year of the section you are reading ── */
-  const timed = bands.filter(b => ERA[b.dataset.era] && ERA[b.dataset.era].year !== null);
+  /* ── the stack dial: a fixed badge naming the concept of the section you are reading ── */
+  const timed = bands.filter(b => ERA[b.dataset.era] && ERA[b.dataset.era].code !== null);
   if (timed.length) {
     const dial = document.createElement('div'); dial.className = 'era-dial'; dial.setAttribute('aria-hidden', 'true');
-    dial.innerHTML = `<i></i><span class="yr"></span><span class="nm"></span><span class="ticks">${timed.map(() => '<b></b>').join('')}</span><span class="hint">time machine · scroll to travel forward</span>`;
+    dial.innerHTML = `<i></i><span class="yr"></span><span class="nm"></span><span class="ticks">${timed.map(() => '<b></b>').join('')}</span><span class="hint">AI/ML infra · scroll through the stack</span>`;
     document.body.appendChild(dial);
     const [ic, yr, nm] = [dial.querySelector('i'), dial.querySelector('.yr'), dial.querySelector('.nm')], ticks = [...dial.querySelectorAll('.ticks b')];
-    let shown = null, raf = 0;
-    const set = idx => { const sec = timed[idx], era = ERA[sec.dataset.era]; if (shown === idx) return;
-      const from = shown === null ? null : ERA[timed[shown].dataset.era].year; shown = idx;
+    let shown = null;
+    const set = idx => { const sec = timed[idx], era = ERA[sec.dataset.era]; if (shown === idx) return; shown = idx;
       ic.style.webkitMaskImage = ic.style.maskImage = url(era.icon);
       const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;color:var(--deep)'; sec.appendChild(probe);
       dial.style.setProperty('--dial', getComputedStyle(probe).color); probe.remove();
-      nm.textContent = era.label; ticks.forEach((t, k) => t.classList.toggle('on', k <= idx));
-      cancelAnimationFrame(raf);
-      if (RM || typeof era.year !== 'number' || typeof from !== 'number') { yr.textContent = era.year; return; }
-      const t0 = performance.now(), step = now => { const p = Math.min(1, (now - t0) / 700), e = 1 - (1 - p) ** 3;
-        yr.textContent = Math.round(from + (era.year - from) * e); if (p < 1) raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step); };
+      yr.textContent = era.code; nm.textContent = era.label; ticks.forEach((t, k) => t.classList.toggle('on', k <= idx));
+      if (!RM) { dial.classList.remove('flip'); void dial.offsetWidth; dial.classList.add('flip'); } };
     set(0);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(timed.indexOf(e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
     timed.forEach(s => io.observe(s));
