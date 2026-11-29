@@ -8,7 +8,7 @@
    References = a reading path (bookshelf, papers) → Profiles = code, models & data (attention map, model card) → (Quantum AI interlude) →
    Contact = let's talk (chat bubbles).
    This file draws each band's skyline (the border above the section), small side-panel diagrams in the margins, and fills the margins with the icons and logos of that layer of the stack,
-   draws the interludes (ANN, RNN, AlexNet, Quantum AI), and runs the fixed bottom-left "stack dial" naming the concept in view.
+   draws the interludes (ANN, RNN, AlexNet, Quantum AI).
    Shapes come from a seeded RNG, so every visit draws the same picture. Decoration only: aria-hidden, static under reduced motion.
    Icons: assets/tech/ (drawn for this site, see assets/tech/CREDITS.md). Colours come from each band's CSS variables. */
 (() => {
@@ -320,19 +320,19 @@
       for (let x = 6; x <= 134; x += 4) { y = x < 62 ? 20 + 70 * (1 - Math.exp(-(x - 6) / 30)) : x < 70 ? 30 : x < 92 ? 30 + 54 : 84 + 20 * (1 - Math.exp(-(x - 92) / 20)); pts.push([x, 120 - y]); }
       d = pts.map((p, i) => (i ? 'L' : 'M') + n(p[0]) + ' ' + n(p[1] + between(r, -2, 2))).join('');
       return P(140, 160, S('M4 6V122H138', '--back2', 1.4) + S(d, '--deep', 2.2) + S('M66 10V122', '--fault-deco', 1.4, 'stroke-dasharray="3 3"') + C(66, 34, 4, '--fault-deco') +
-        R(70, 6, 22, 116, '--back2', 'opacity=".35"') + T(70, 16, 'stall', 8, '--deep') + T(94, 52, 'restore', 8, '--deep') + cap(140, 'LOSS · FAULT → RESTORE') + cap(154, 'every grey second is lost goodput')); },
+        R(70, 6, 22, 116, '--back2', 'opacity=".35"') + T(70, 16, 'stall', 8, '--deep') + T(94, 52, 'restore', 8, '--deep') + cap(140, 'LOSS · FAULT → RESTORE') + cap(154, 'grey = lost goodput')); },
     // a ring of GPUs with one link down
     ringfail() { let b = ''; const N = 8, cx = 70, cy = 66, R0 = 50, p = [...Array(N)].map((_, i) => [cx + R0 * Math.cos(i * 2 * Math.PI / N - Math.PI / 2), cy + R0 * Math.sin(i * 2 * Math.PI / N - Math.PI / 2)]);
       p.forEach((a, i) => { const q = p[(i + 1) % N], d = `M${n(a[0])} ${n(a[1])}L${n(q[0])} ${n(q[1])}`; b += i === 2 ? S(d, '--fault-deco', 2, 'stroke-dasharray="3 4"') : S(d, '--back2', 2) + `<path d="${d}" class="sig" style="fill:none;stroke:var(--glow);--d:${i * 0.4}s" stroke-width="3" stroke-dasharray="6 80"/>`; });
       p.forEach(([x, y], i) => b += R(x - 11, y - 8, 22, 16, '--deep', 'rx="3"') + T(x - 3, y + 3.5, String(i), 9, '--band'));
       const m = [(p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2]; b += S(`M${n(m[0] - 5)} ${n(m[1] - 5)}l10 10m0-10l-10 10`, '--fault-deco', 2.4);
-      return P(140, 160, b + cap(140, 'RING ALL-REDUCE') + cap(154, 'one link down, eight ranks wait')); },
+      return P(140, 160, b + cap(140, 'RING ALL-REDUCE') + cap(154, '1 link down, 8 ranks wait')); },
     // counter sparklines whose spikes line up with a slow step: attribution
     counters(r) { let b = ''; const rows = ['step_ms', 'rx_pause', 'ecn_marked', 'retrans'];
       rows.forEach((nm, k) => { const y0 = 14 + k * 30; let d = ''; for (let x = 0; x <= 140; x += 5) { const spike = Math.abs(x - 85) < 8 && k < 3 ? 14 * (1 - Math.abs(x - 85) / 8) : 0; d += (d ? 'L' : 'M') + x + ' ' + n(y0 + 14 - spike - between(r, 0, 3)); }
         b += T(0, y0 - 1, nm, 8, '--deep', 'opacity=".75"') + S(d, k === 0 ? '--deep' : '--back2', 1.8); });
       b += R(76, 4, 18, 120, '--glow', 'opacity=".18"') + S('M85 4V124', '--deep', 1, 'stroke-dasharray="2 3"');
-      return P(140, 160, b + cap(140, 'COUNTERS → STEP TIME') + cap(154, 'which counter explains the ms')); },
+      return P(140, 160, b + cap(140, 'COUNTERS → STEP TIME') + cap(154, 'which counter, which ms')); },
     // a terminal running the toolkits
     term() { const L = ['$ nicprof demo', '  align counters → steps', '  fit excess step time', '  trace PFC to origin', '$ kptk explain', '  run-queue delay', '  NUMA locality', '  THP stalls', '$ pickle-scan ckpt.pt', '  GLOBAL os system ✗'];
       let b = R(0, 0, 140, 150, '--band', 'rx="6" opacity=".9"') + `<rect x=".5" y=".5" width="139" height="149" rx="6" style="fill:none;stroke:var(--back2)"/>` + [8, 16, 24].map(x => C(x, 8, 2.4, '--back2')).join('');
@@ -398,7 +398,6 @@
   /* ── bands: the concept each section stands for, its skyline, interlude, side panels and margin icons / logos ── */
   // icons: names in assets/tech/; 'logo:<id>' = a Simple Icons mark from assets/icons/tech-logos.svg, in its brand colour.
   // Everything floats in the page margins only (never over text), and only things the section itself talks about.
-  // code + label feed the stack dial (bottom left).
   const ERA = {
     origin:      { code: null, label: 'AI/ML infrastructure', icon: 'neural-net', over: 'constellation',
       icons: ['neural-net', 'logo:nvidia', 'allreduce', 'logo:pytorch', 'shield', 'logo:huggingface', 'logo:anthropic', 'logo:claude', 'logo:meta', 'logo:googlegemini', 'logo:deepmind', 'logo:mistralai', 'logo:deepseek', 'logo:qwen', 'logo:vllm', 'logo:ray', 'logo:kubernetes', 'logo:ollama', 'gpu', 'ai-chip', 'server-rack', 'tensor', 'attention', 'kv-cache'] },
@@ -431,7 +430,7 @@
     intel: '#0071C5', jupyter: '#F37626', kalilinux: '#557C94', kubernetes: '#326CE5', letsencrypt: '#2C6CB0', linux: '#FCC624', meta: '#0467DF', mistralai: '#FA520F',
     mlflow: '#0194E2', nvidia: '#76B900', prometheus: '#E6522C', pytorch: '#EE4C2C', qiskit: '#6929C4', ray: '#028CF0', samsung: '#1428A0', signal: '#3B45FD',
     terraform: '#844FBA', vllm: '#30A2FF', wireguard: '#88171A', wireshark: '#1679A7',
-    claude: '#D97757', deepseek: '#5786FE', qwen: '#6950EF', jaeger: '#66CFE3', datadog: '#632CA6', elastic: '#005571', sentry: '#362D59', newrelic: '#1CE783', broadcom: '#E31837', hp: '#0096D6', lenovo: '#E2231A', vulkan: '#A41E22', paloaltonetworks: '#F04E23', vault: '#FFEC6E', githubactions: '#2088FF', junipernetworks: '#84B135', istio: '#466BB0', linkerd: '#2BEDA7', natsdotio: '#27AAE1', akamai: '#0096D6', podman: '#892CA0', helm: '#0F1689', argo: '#EF7B4D', flux: '#5468FF', rancher: '#0075A8', etcd: '#419EDA', pulumi: '#8A3391', digitalocean: '#0080FF', vultr: '#007BFC', hetzner: '#D50C2D', ovh: '#123F6D', scaleway: '#4F0599', equinixmetal: '#ED2224', openstack: '#ED1944', dvc: '#13ADC7', snowflake: '#29B5E8', dask: '#FC6E6B', minio: '#C72E49', modal: '#7FEE64', streamlit: '#FF4B4B', qdrant: '#DC244C', milvus: '#00A1EA', polars: '#0075FF', duckdb: '#FFC800', arxiv: '#B31B1B', zig: '#F7A41D', nixos: '#5277C3', rockylinux: '#10B981', lightning: '#792EE5', tensorflow: '#FF6F00', keras: '#D00000', weightsandbiases: '#FFBE00', python: '#3776AB', numpy: '#4DABCF', opentelemetry: '#F5A800', rust: null, go: '#00ADD8', qualcomm: '#3253DC', apple: null, riscv: '#F9B21D', supermicro: '#2B5DA6', dell: '#007DB8', cplusplus: '#00599C', tesla: '#CC0000', envoyproxy: '#AC6199', apachekafka: null, alibabacloud: '#FF6A00', apachespark: '#E25A1C', databricks: '#FF3621', ceph: '#EF5C55', postgresql: '#4169E1', redis: '#FF4438', ubuntu: '#E95420', redhat: '#EE0000', ansible: null, perplexity: '#1FB8CD', kaggle: '#20BEFF', googlecolab: '#F9AB00', wikipedia: null, stackoverflow: '#F58025', scikitlearn: '#F7931E', pandas: '#150458', anaconda: '#44A833', ollama: null, onnx: null, fastapi: '#009688', gradio: '#F97316', langchain: '#1C3C3C', opencv: '#5C3EE8', paddlepaddle: '#0062B0', gnubash: '#4EAA25', ultralytics: '#111F68' };
+    claude: '#D97757', deepseek: '#5786FE', qwen: '#6950EF', jaeger: '#66CFE3', datadog: '#632CA6', elastic: null, sentry: null, newrelic: '#1CE783', broadcom: '#E31837', hp: '#0096D6', lenovo: '#E2231A', vulkan: '#A41E22', paloaltonetworks: '#F04E23', vault: '#FFEC6E', githubactions: '#2088FF', junipernetworks: '#84B135', istio: '#466BB0', linkerd: '#2BEDA7', natsdotio: '#27AAE1', akamai: '#0096D6', podman: '#892CA0', helm: null, argo: '#EF7B4D', flux: '#5468FF', rancher: '#0075A8', etcd: '#419EDA', pulumi: '#8A3391', digitalocean: '#0080FF', vultr: '#007BFC', hetzner: '#D50C2D', ovh: null, scaleway: '#4F0599', equinixmetal: '#ED2224', openstack: '#ED1944', dvc: '#13ADC7', snowflake: '#29B5E8', dask: '#FC6E6B', minio: '#C72E49', modal: '#7FEE64', streamlit: '#FF4B4B', qdrant: '#DC244C', milvus: '#00A1EA', polars: '#0075FF', duckdb: '#FFC800', arxiv: '#B31B1B', zig: '#F7A41D', nixos: '#5277C3', rockylinux: '#10B981', lightning: '#792EE5', tensorflow: '#FF6F00', keras: '#D00000', weightsandbiases: '#FFBE00', python: '#3776AB', numpy: '#4DABCF', opentelemetry: '#F5A800', rust: null, go: '#00ADD8', qualcomm: '#3253DC', apple: null, riscv: '#F9B21D', supermicro: '#2B5DA6', dell: '#007DB8', cplusplus: '#00599C', tesla: '#CC0000', envoyproxy: '#AC6199', apachekafka: null, alibabacloud: '#FF6A00', apachespark: '#E25A1C', databricks: '#FF3621', ceph: '#EF5C55', postgresql: '#4169E1', redis: '#FF4438', ubuntu: '#E95420', redhat: '#EE0000', ansible: null, perplexity: '#1FB8CD', kaggle: '#20BEFF', googlecolab: '#F9AB00', wikipedia: null, stackoverflow: '#F58025', scikitlearn: '#F7931E', pandas: null, anaconda: '#44A833', ollama: null, onnx: null, fastapi: '#009688', gradio: '#F97316', langchain: null, opencv: '#5C3EE8', paddlepaddle: '#0062B0', gnubash: '#4EAA25', ultralytics: null };
   const SPIN = new Set(['qubit']);
   const PULSE = new Set(['shield', 'allreduce', 'neural-net']);
   const url = f => `url("${new URL(A + f + '.svg', document.baseURI).href}")`;
@@ -471,26 +470,6 @@
     float(scene, era, r, sec.offsetHeight);
     sec.prepend(scene);
   });
-
-  /* ── the stack dial: a fixed badge naming the concept of the section you are reading ── */
-  const timed = bands.filter(b => ERA[b.dataset.era] && ERA[b.dataset.era].code !== null);
-  if (timed.length) {
-    const dial = document.createElement('div'); dial.className = 'era-dial'; dial.setAttribute('aria-hidden', 'true');
-    dial.innerHTML = `<i></i><span class="yr"></span><span class="nm"></span><span class="ticks">${timed.map(() => '<b></b>').join('')}</span><span class="hint">AI/ML infra · scroll through the stack</span>`;
-    document.body.appendChild(dial);
-    const [ic, yr, nm] = [dial.querySelector('i'), dial.querySelector('.yr'), dial.querySelector('.nm')], ticks = [...dial.querySelectorAll('.ticks b')];
-    let shown = null;
-    const set = idx => { const sec = timed[idx], era = ERA[sec.dataset.era]; if (shown === idx) return; shown = idx;
-      ic.style.webkitMaskImage = ic.style.maskImage = url(era.icon);
-      const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;color:var(--deep)'; sec.appendChild(probe);
-      dial.style.setProperty('--dial', getComputedStyle(probe).color); probe.remove();
-      yr.textContent = era.code; nm.textContent = era.label; ticks.forEach((t, k) => t.classList.toggle('on', k <= idx));
-      if (!RM) { dial.classList.remove('flip'); void dial.offsetWidth; dial.classList.add('flip'); } };
-    set(0);
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(timed.indexOf(e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
-    timed.forEach(s => io.observe(s));
-    addEventListener('scroll', () => dial.classList.add('moved'), { once: true, passive: true });
-  }
 
   if (RM) document.documentElement.classList.add('still');
 })();
