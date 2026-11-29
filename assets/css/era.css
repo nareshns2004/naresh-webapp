@@ -1,10 +1,11 @@
 /* index.html only: the AI/ML-infrastructure layer (drawn by assets/js/era.js).
-   Every homepage section is a concept band matching its content: distributed training → (ANN) → AI accelerators →
-   zero-trust AI infra → GPU fabrics → (RNN / LSTM) → GPU kernels → ML platforms → (AlexNet / CNN) → Transformers →
-   foundation models on AI supercomputers → LLMs & agents → (Quantum AI) → what comes next. A band sets --hue; everything else is mixed from it and the
-   page's own --paper, so light and dark themes both work without a second palette:
+   Every homepage section is a concept band that reinforces its content: distributed training → (ANN) → telemetry & proof →
+   the AI-infra stack → zero-trust AI infra (a dark security-operations band) → interactive models of fabrics → (RNN / LSTM) →
+   ML platforms → (AlexNet / CNN) → foundation models on AI supercomputers → a reading path → code, models & data → (Quantum AI) → let's talk.
+   Visuals stay out of the reading column: skylines sit between sections, side-panel diagrams and a few icons/logos live in the margins.
+   A band sets --hue; everything else is mixed from it and the page's own --paper, so light and dark themes both work:
      --band  the band's background        --back / --back2  far and middle skyline layers
-     --deep  icons and skyline fronts     --glow  LEDs and signals
+     --deep  icons and skyline fronts     --glow  LEDs and signals         --fault-deco  failures drawn in a diagram
    Decoration only (hues are never status colours); text stays on the datasheet tokens. */
 
 [data-era] {
@@ -15,8 +16,10 @@
   --deep: color-mix(in srgb, var(--hue) 68%, var(--ink) 14%);
   --glow: color-mix(in srgb, var(--hue) 70%, #FFFFFF 30%);
   --grid: color-mix(in srgb, var(--hue) 16%, transparent);
+  --fault-deco: color-mix(in srgb, var(--fault) 85%, var(--hue));
+  --back2-txt: color-mix(in srgb, var(--deep) 65%, var(--paper));
 }
-.section[data-era] { padding: 4.5rem 1.25rem 9rem; }
+.section[data-era] { padding: 4.5rem 1.25rem 13rem; }
 .section[data-era]::before {               /* full-bleed band behind a max-width section, with a faint circuit grid */
   content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -3;
   background:
@@ -35,20 +38,38 @@
   --band-bg: radial-gradient(45% 40% at 85% 25%, color-mix(in srgb, #39C5E0 12%, transparent), transparent 70%), var(--band); }
 [data-era="ann"]         { --hue: #5B6EE1; }
 [data-era="silicon"]     { --hue: #23867E; }
-[data-era="trust"]       { --hue: #1E9E6E;
-  --band-bg: radial-gradient(45% 40% at 85% 20%, color-mix(in srgb, #1E9E6E 12%, transparent), transparent 70%), var(--band); }
+/* zero-trust AI infra: a dark security-operations band in both themes (scoped tokens, like the book's machine hall) */
+[data-era="trust"] {
+  --hue: #2FD07E;
+  --paper: #06130E; --paper-2: #0B1E16; --rule: #1A3A2C; --rule-strong: #2A5A44;
+  --ink: #E2F6EC; --ink-2: #BEDECD; --graphite: #8DB5A2;
+  --signal: #8DB8FF; --copper: #F4A26A; --fault: #FF7A70; --on-ink: #06130E;
+  --bg: var(--paper); --bg2: var(--paper); --bg3: var(--paper-2); --border: var(--rule); --border-bright: var(--rule-strong);
+  --accent: #5BE3A0; --accent2: var(--copper); --ok: var(--ink); --warn: var(--copper); --bad: var(--fault);
+  --text: var(--ink); --text-mid: var(--ink-2); --text-dim: var(--graphite);
+  --band: #06130E; --back: #0E2A1F; --back2: #1A4A36; --deep: #3FD68B; --glow: #7CF5B5; --grid: rgba(63, 214, 139, 0.06);
+  --back2-txt: #6FBF97;
+  --band-bg: repeating-linear-gradient(180deg, rgba(124, 245, 181, 0.025) 0 1px, transparent 1px 4px),
+             radial-gradient(40% 30% at 15% 10%, rgba(63, 214, 139, 0.14), transparent 70%),
+             radial-gradient(30% 30% at 90% 60%, rgba(255, 122, 112, 0.07), transparent 70%),
+             linear-gradient(180deg, #08170F, #050E0A 60%, #030906);
+  color: var(--ink);
+}
+[data-era="trust"] .card, [data-era="trust"] .threatmap { background: color-mix(in srgb, #06130E 88%, transparent); }
 [data-era="fabric"]      { --hue: #2C7DA0;
   --band-bg: linear-gradient(180deg, color-mix(in srgb, #2C7DA0 14%, var(--paper)), var(--band)); }
 [data-era="rnn"]         { --hue: #7A5FD6; }
-[data-era="kernel"]      { --hue: #4E9A3E; }
+[data-era="probe"]       { --hue: #4E9A3E; }
 [data-era="platform"]    { --hue: #3A86C8;
   --band-bg: linear-gradient(180deg, color-mix(in srgb, #3A86C8 16%, var(--paper)), var(--band)); }
 [data-era="transformer"] { --hue: #2A8C9E; }
+[data-era="library"]     { --hue: #2A7F9E; }
 [data-era="llm"]         { --hue: #1F9C8A;
   --band-bg: radial-gradient(40% 40% at 85% 15%, color-mix(in srgb, #39C5E0 12%, transparent), transparent 70%),
              radial-gradient(35% 35% at 10% 85%, color-mix(in srgb, #7A5FD6 10%, transparent), transparent 70%), var(--band); }
-[data-era="next"]        { --hue: #1FA6A0;
-  --band-bg: radial-gradient(60% 50% at 50% 100%, color-mix(in srgb, #39C5E0 20%, transparent), transparent 70%), var(--band); }
+[data-era="next"]        { --hue: #1F9C8A;
+  --band-bg: radial-gradient(40% 40% at 85% 15%, color-mix(in srgb, #39C5E0 12%, transparent), transparent 70%),
+             radial-gradient(35% 35% at 10% 85%, color-mix(in srgb, #7A5FD6 10%, transparent), transparent 70%), var(--band); }
 
 /* AI supercomputers (the book): a dark machine-hall band in both themes, with its own scoped tokens */
 [data-era="cluster"] {
@@ -80,7 +101,6 @@
 }
 .proof { margin-bottom: 150px; }
 .section[data-era="next"] { padding-bottom: 5rem; }
-.section[data-era="train"], .section[data-era="trust"], .section[data-era="fabric"], .section[data-era="platform"], .section[data-era="llm"], .section[data-era="kernel"], .section[data-era="transformer"] { padding-bottom: 13rem; }   /* room for the interludes' skylines */
 
 /* ─── interludes: a cutaway between sections (no content) ─── */
 .interlude { height: 620px; }
@@ -91,10 +111,26 @@
   color: color-mix(in srgb, var(--ink) 78%, var(--deep)); padding: 0.25rem 0.8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--deep) 40%, transparent);
   background: color-mix(in srgb, var(--paper) 70%, transparent);
 }
+/* ─── side panels: margin diagrams beside the section head (wide screens only) ─── */
+.side { position: absolute; top: 8.5rem; width: 140px; line-height: 1; opacity: 0.85; }
+.side-l { left: calc(50% - var(--max) / 2 - 150px); }
+.side-r { right: calc(50% - var(--max) / 2 - 150px); }
+.side svg { display: block; overflow: visible; }
+.sweep { transform-origin: 70px 70px; animation: spin 6s linear infinite; }
+@media (max-width: 1429px) { .side { display: none; } }
+
 [data-era="ann"] {
   --band-bg: radial-gradient(40% 55% at 30% 50%, color-mix(in srgb, #39C5E0 12%, transparent), transparent 70%),
              radial-gradient(30% 45% at 80% 45%, color-mix(in srgb, #5B6EE1 12%, transparent), transparent 70%), var(--band); }
-.interlude[data-era="ann"] { height: 600px; }
+.interlude/* ─── side panels: margin diagrams beside the section head (wide screens only) ─── */
+.side { position: absolute; top: 8.5rem; width: 140px; line-height: 1; opacity: 0.85; }
+.side-l { left: calc(50% - var(--max) / 2 - 150px); }
+.side-r { right: calc(50% - var(--max) / 2 - 150px); }
+.side svg { display: block; overflow: visible; }
+.sweep { transform-origin: 70px 70px; animation: spin 6s linear infinite; }
+@media (max-width: 1429px) { .side { display: none; } }
+
+[data-era="ann"] { height: 600px; }
 [data-era="rnn"] {
   --band-bg: radial-gradient(55% 50% at 55% 50%, color-mix(in srgb, #7A5FD6 12%, transparent), transparent 70%), var(--band); }
 .interlude[data-era="rnn"] { height: 620px; }
@@ -108,23 +144,17 @@
 
 /* ─── floating icons and emoji ─── */
 .ti {
-  position: absolute; display: block; background: var(--deep); opacity: var(--o, 0.5);
+  position: absolute; display: block; background: var(--deep); opacity: var(--o, 0.34);
   -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
   animation: float var(--t, 9s) ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1);
 }
-.ti-soft { --o: 0.16; }
 .ti-spin { animation: spin var(--t, 30s) linear infinite; }
 .ti-pulse { animation: pulse 3.2s ease-in-out infinite alternate, float var(--t, 9s) ease-in-out infinite alternate; }
 .tlg {
-  position: absolute; display: block; fill: var(--c, var(--deep)); opacity: 0.5;
+  position: absolute; display: block; fill: var(--c, var(--deep)); opacity: 0.42;
   animation: float var(--t, 10s) ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1);
 }
-.tlg-soft { opacity: 0.2; }
-.te {
-  position: absolute; display: block; font-size: var(--fs, 22px); line-height: 1; opacity: 0.42; filter: saturate(0.8);
-  animation: float var(--t, 11s) ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1);
-}
-@keyframes float { from { translate: 0 0; rotate: -4deg; } to { translate: var(--dx, 14px) -18px; rotate: 5deg; } }
+@keyframes float { from { translate: 0 0; rotate: -2deg; } to { translate: var(--dx, 8px) -10px; rotate: 2deg; } }
 @keyframes spin  { to { rotate: 360deg; } }
 @keyframes pulse { from { opacity: calc(var(--o, 0.5) * 0.5); } to { opacity: var(--o, 0.5); } }
 
@@ -177,13 +207,12 @@
 .era-dial.flip .yr, .era-dial.flip .nm { animation: dialflip 0.45s ease-out; }
 @keyframes dialflip { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 
-@media (max-width: 1279px) { .ti-m, .te-m { display: none; } }
+@media (max-width: 1279px) { .ti-m { display: none; } }
 @media (max-width: 860px) {
-  .ti { --o: 0.28; } .ti-soft, .tlg-soft { display: none; } .te { opacity: 0.3; }
   .era-dial { left: 0.6rem; bottom: 0.6rem; padding: 0.35rem 0.6rem 0.4rem 0.45rem; }
   .era-dial i { width: 22px; height: 22px; } .era-dial .yr { font-size: 0.9rem; } .era-dial .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ti, .te, .tlg, .sig, .led { animation: none !important; }
+  .ti, .tlg, .sig, .led, .sweep { animation: none !important; }
 }
 @media print, (max-width: 600px) { .era-dial { display: none; } }
